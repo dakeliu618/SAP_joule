@@ -1,0 +1,43 @@
+apiVersion: asset.sap/v1
+kind: Asset
+
+metadata:
+  name: article-listing-agent
+  version: 1.0.0
+  description: AI agent for article listing management at retail sites in SAP S/4HANA
+
+type: agent
+
+container:
+  buildPath: .
+  port: 5000
+
+requires:
+  - name: assortment-module-mcp-server
+    kind: mcp-server
+    ordId: sap.mcp/assortment_module_a2x
+  - name: sales-listing-exclusion-mcp-server
+    kind: mcp-server
+    ordId: sap.mcp/condition_record_for_sales_material_listing_and_exclusion_a2x
+  - name: merchandise-category-mcp-server
+    kind: mcp-server
+    ordId: sap.mcp/merchandise_category_a2x
+
+probes:
+  startup:
+    path: /.well-known/agent.json
+    periodSeconds: 5
+    timeoutSeconds: 3
+    failureThreshold: 18
+  liveness:
+    path: /.well-known/agent.json
+    initialDelaySeconds: 15
+    periodSeconds: 10
+    timeoutSeconds: 5
+    failureThreshold: 3
+  readiness:
+    path: /.well-known/agent.json
+    initialDelaySeconds: 5
+    periodSeconds: 5
+    timeoutSeconds: 3
+    failureThreshold: 3

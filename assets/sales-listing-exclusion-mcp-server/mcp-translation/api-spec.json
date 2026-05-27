@@ -1,0 +1,2024 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Condition Record for Sales Material Listing and Exclusion (A2X)",
+    "version": "1.0.0",
+    "description": "You can create, read, update, and delete condition records for material listing and exclusion from external systems. The service contains a condition record entity. The service supports synchronous and asynchronous processing."
+  },
+  "externalDocs": {
+    "description": "Business Documentation",
+    "url": "https://help.sap.com/http.svc/ahp2/SAP_S4HANA_CLOUD/2602.latest/EN/b8/29ee18792d477b8ade0d8a8037eb63/frameset.htm"
+  },
+  "x-sap-api-type": "ODATAV4",
+  "x-sap-shortText": "Create, read, update, and delete condition records for material listing and exclusion in Sales using this inbound service",
+  "x-sap-software-min-version": "2602",
+  "x-sap-ext-overview": [
+    {
+      "name": "Communication Scenario",
+      "values": [
+        {
+          "text": "Sales Master Data Integration (SAP_COM_0746)",
+          "format": "plain"
+        }
+      ]
+    },
+    {
+      "name": "Scope Items",
+      "values": [
+        {
+          "text": "[Sell from Stock (BD9)](https://me.sap.com/processnavigator/SolP/BD9 \" Link To BP \")",
+          "format": "markdown"
+        },
+        {
+          "text": "[Sell from Stock (OD9)](https://me.sap.com/processnavigator/SolP/OD9 \" Link To BP \")",
+          "format": "markdown"
+        }
+      ]
+    },
+    {
+      "name": "Authentication Methods",
+      "values": [
+        {
+          "text": "x509",
+          "format": "plain"
+        }
+      ]
+    },
+    {
+      "name": "Service Group Name",
+      "values": [
+        {
+          "text": "API_SLSMATLLSTGOREXCLSNRECORD",
+          "format": "plain"
+        }
+      ]
+    },
+    {
+      "name": "Business Object",
+      "values": [
+        {
+          "text": "Sales Material Listing Or Exclusion Record",
+          "format": "plain"
+        }
+      ]
+    }
+  ],
+  "servers": [
+    {
+      "url": "https://{host}:{port}/sap/opu/odata4/sap/api_slsmatllstgorexclsnrecord/srvd_a2x/sap/slsmatllstgorexclsnrecord/0001",
+      "variables": {
+        "host": {
+          "default": ""
+        },
+        "port": {
+          "default": ""
+        }
+      }
+    },
+    {
+      "url": "https://sandbox.api.sap.com/s4hanacloud/sap/opu/odata4/sap/api_slsmatllstgorexclsnrecord/srvd_a2x/sap/slsmatllstgorexclsnrecord/0001"
+    }
+  ],
+  "x-sap-extensible": {
+    "supported": "no"
+  },
+  "tags": [
+    {
+      "name": "Condition Record"
+    }
+  ],
+  "paths": {
+    "/SlsMatlLstgOrExclsnRecord": {
+      "get": {
+        "summary": "Get entities from SlsMatlLstgOrExclsnRecord",
+        "tags": [
+          "Condition Record"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/top"
+          },
+          {
+            "$ref": "#/components/parameters/skip"
+          },
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/count"
+          },
+          {
+            "name": "$orderby",
+            "in": "query",
+            "description": "Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "SlsMatlLstgOrExclsnRecordUUID",
+                  "SlsMatlLstgOrExclsnRecordUUID desc",
+                  "ConditionApplication",
+                  "ConditionApplication desc",
+                  "ConditionType",
+                  "ConditionType desc",
+                  "ConditionTable",
+                  "ConditionTable desc",
+                  "SalesOrganization",
+                  "SalesOrganization desc",
+                  "DistributionChannel",
+                  "DistributionChannel desc",
+                  "Division",
+                  "Division desc",
+                  "ConditionValidityEndDate",
+                  "ConditionValidityEndDate desc",
+                  "ConditionValidityStartDate",
+                  "ConditionValidityStartDate desc",
+                  "LastChangeDateTime",
+                  "LastChangeDateTime desc",
+                  "CustomerHierarchyNodeType",
+                  "CustomerHierarchyNodeType desc",
+                  "CustomerHierarchyNodeID",
+                  "CustomerHierarchyNodeID desc",
+                  "CustomerHierarchyRootNode",
+                  "CustomerHierarchyRootNode desc",
+                  "SDDocumentCategory",
+                  "SDDocumentCategory desc",
+                  "SalesDocumentType",
+                  "SalesDocumentType desc",
+                  "Customer",
+                  "Customer desc",
+                  "CustomerGroup",
+                  "CustomerGroup desc",
+                  "CustomerConditionGroup1",
+                  "CustomerConditionGroup1 desc",
+                  "CustomerConditionGroup2",
+                  "CustomerConditionGroup2 desc",
+                  "CustomerConditionGroup3",
+                  "CustomerConditionGroup3 desc",
+                  "CustomerConditionGroup4",
+                  "CustomerConditionGroup4 desc",
+                  "CustomerConditionGroup5",
+                  "CustomerConditionGroup5 desc",
+                  "AdditionalCustomerGroup1",
+                  "AdditionalCustomerGroup1 desc",
+                  "AdditionalCustomerGroup2",
+                  "AdditionalCustomerGroup2 desc",
+                  "AdditionalCustomerGroup3",
+                  "AdditionalCustomerGroup3 desc",
+                  "AdditionalCustomerGroup4",
+                  "AdditionalCustomerGroup4 desc",
+                  "AdditionalCustomerGroup5",
+                  "AdditionalCustomerGroup5 desc",
+                  "SoldToParty",
+                  "SoldToParty desc",
+                  "ShipToParty",
+                  "ShipToParty desc",
+                  "PayerParty",
+                  "PayerParty desc",
+                  "SalesEmployee",
+                  "SalesEmployee desc",
+                  "ForwardingAgent",
+                  "ForwardingAgent desc",
+                  "Product",
+                  "Product desc",
+                  "ProductType",
+                  "ProductType desc",
+                  "ProductGroup",
+                  "ProductGroup desc",
+                  "UnitOfMeasure",
+                  "UnitOfMeasure desc",
+                  "MaterialPricingGroup",
+                  "MaterialPricingGroup desc",
+                  "OriginallyRequestedMaterial",
+                  "OriginallyRequestedMaterial desc",
+                  "PricingReferenceMaterial",
+                  "PricingReferenceMaterial desc",
+                  "ProdUnivHierarchyNode",
+                  "ProdUnivHierarchyNode desc",
+                  "AdditionalMaterialGroup1",
+                  "AdditionalMaterialGroup1 desc",
+                  "AdditionalMaterialGroup2",
+                  "AdditionalMaterialGroup2 desc",
+                  "AdditionalMaterialGroup3",
+                  "AdditionalMaterialGroup3 desc",
+                  "AdditionalMaterialGroup4",
+                  "AdditionalMaterialGroup4 desc",
+                  "AdditionalMaterialGroup5",
+                  "AdditionalMaterialGroup5 desc",
+                  "SalesOffice",
+                  "SalesOffice desc",
+                  "Plant",
+                  "Plant desc",
+                  "PlantCounty",
+                  "PlantCounty desc",
+                  "PlantRegion",
+                  "PlantRegion desc",
+                  "PlantCity",
+                  "PlantCity desc",
+                  "IncotermsClassification",
+                  "IncotermsClassification desc",
+                  "IncotermsTransferLocation",
+                  "IncotermsTransferLocation desc",
+                  "InternationalArticleNumber",
+                  "InternationalArticleNumber desc",
+                  "DepartureCountry",
+                  "DepartureCountry desc",
+                  "DestinationCountry",
+                  "DestinationCountry desc",
+                  "Region",
+                  "Region desc",
+                  "Batch",
+                  "Batch desc",
+                  "CompanyCode",
+                  "CompanyCode desc",
+                  "PurchasingInfoRecord",
+                  "PurchasingInfoRecord desc",
+                  "CountryOfOrigin",
+                  "CountryOfOrigin desc",
+                  "CustomerPriceGroup",
+                  "CustomerPriceGroup desc",
+                  "ShippingCondition",
+                  "ShippingCondition desc",
+                  "ProductSalesStatus",
+                  "ProductSalesStatus desc",
+                  "SAP__Messages",
+                  "SAP__Messages desc"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "SlsMatlLstgOrExclsnRecordUUID",
+                  "ConditionApplication",
+                  "ConditionType",
+                  "ConditionTable",
+                  "SalesOrganization",
+                  "DistributionChannel",
+                  "Division",
+                  "ConditionValidityEndDate",
+                  "ConditionValidityStartDate",
+                  "LastChangeDateTime",
+                  "CustomerHierarchyNodeType",
+                  "CustomerHierarchyNodeID",
+                  "CustomerHierarchyRootNode",
+                  "SDDocumentCategory",
+                  "SalesDocumentType",
+                  "Customer",
+                  "CustomerGroup",
+                  "CustomerConditionGroup1",
+                  "CustomerConditionGroup2",
+                  "CustomerConditionGroup3",
+                  "CustomerConditionGroup4",
+                  "CustomerConditionGroup5",
+                  "AdditionalCustomerGroup1",
+                  "AdditionalCustomerGroup2",
+                  "AdditionalCustomerGroup3",
+                  "AdditionalCustomerGroup4",
+                  "AdditionalCustomerGroup5",
+                  "SoldToParty",
+                  "ShipToParty",
+                  "PayerParty",
+                  "SalesEmployee",
+                  "ForwardingAgent",
+                  "Product",
+                  "ProductType",
+                  "ProductGroup",
+                  "UnitOfMeasure",
+                  "MaterialPricingGroup",
+                  "OriginallyRequestedMaterial",
+                  "PricingReferenceMaterial",
+                  "ProdUnivHierarchyNode",
+                  "AdditionalMaterialGroup1",
+                  "AdditionalMaterialGroup2",
+                  "AdditionalMaterialGroup3",
+                  "AdditionalMaterialGroup4",
+                  "AdditionalMaterialGroup5",
+                  "SalesOffice",
+                  "Plant",
+                  "PlantCounty",
+                  "PlantRegion",
+                  "PlantCity",
+                  "IncotermsClassification",
+                  "IncotermsTransferLocation",
+                  "InternationalArticleNumber",
+                  "DepartureCountry",
+                  "DestinationCountry",
+                  "Region",
+                  "Batch",
+                  "CompanyCode",
+                  "PurchasingInfoRecord",
+                  "CountryOfOrigin",
+                  "CustomerPriceGroup",
+                  "ShippingCondition",
+                  "ProductSalesStatus",
+                  "SAP__Messages"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entities",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Collection of SlsMatlLstgOrExclsnRecord_Type",
+                  "type": "object",
+                  "properties": {
+                    "@odata.count": {
+                      "$ref": "#/components/schemas/count"
+                    },
+                    "value": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_slsmatllstgorexclsnrecord.v0001.SlsMatlLstgOrExclsnRecord_Type"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      },
+      "post": {
+        "summary": "Add new entity to SlsMatlLstgOrExclsnRecord",
+        "tags": [
+          "Condition Record"
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "New entity",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_slsmatllstgorexclsnrecord.v0001.SlsMatlLstgOrExclsnRecord_Type-create"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_slsmatllstgorexclsnrecord.v0001.SlsMatlLstgOrExclsnRecord_Type"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/SlsMatlLstgOrExclsnRecord/{SlsMatlLstgOrExclsnRecordUUID}": {
+      "parameters": [
+        {
+          "name": "SlsMatlLstgOrExclsnRecordUUID",
+          "in": "path",
+          "required": true,
+          "description": "Material Listing/Exclusion Condition Record UUID",
+          "schema": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef"
+          }
+        }
+      ],
+      "get": {
+        "summary": "Get entity from SlsMatlLstgOrExclsnRecord by key",
+        "tags": [
+          "Condition Record"
+        ],
+        "parameters": [
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "SlsMatlLstgOrExclsnRecordUUID",
+                  "ConditionApplication",
+                  "ConditionType",
+                  "ConditionTable",
+                  "SalesOrganization",
+                  "DistributionChannel",
+                  "Division",
+                  "ConditionValidityEndDate",
+                  "ConditionValidityStartDate",
+                  "LastChangeDateTime",
+                  "CustomerHierarchyNodeType",
+                  "CustomerHierarchyNodeID",
+                  "CustomerHierarchyRootNode",
+                  "SDDocumentCategory",
+                  "SalesDocumentType",
+                  "Customer",
+                  "CustomerGroup",
+                  "CustomerConditionGroup1",
+                  "CustomerConditionGroup2",
+                  "CustomerConditionGroup3",
+                  "CustomerConditionGroup4",
+                  "CustomerConditionGroup5",
+                  "AdditionalCustomerGroup1",
+                  "AdditionalCustomerGroup2",
+                  "AdditionalCustomerGroup3",
+                  "AdditionalCustomerGroup4",
+                  "AdditionalCustomerGroup5",
+                  "SoldToParty",
+                  "ShipToParty",
+                  "PayerParty",
+                  "SalesEmployee",
+                  "ForwardingAgent",
+                  "Product",
+                  "ProductType",
+                  "ProductGroup",
+                  "UnitOfMeasure",
+                  "MaterialPricingGroup",
+                  "OriginallyRequestedMaterial",
+                  "PricingReferenceMaterial",
+                  "ProdUnivHierarchyNode",
+                  "AdditionalMaterialGroup1",
+                  "AdditionalMaterialGroup2",
+                  "AdditionalMaterialGroup3",
+                  "AdditionalMaterialGroup4",
+                  "AdditionalMaterialGroup5",
+                  "SalesOffice",
+                  "Plant",
+                  "PlantCounty",
+                  "PlantRegion",
+                  "PlantCity",
+                  "IncotermsClassification",
+                  "IncotermsTransferLocation",
+                  "InternationalArticleNumber",
+                  "DepartureCountry",
+                  "DestinationCountry",
+                  "Region",
+                  "Batch",
+                  "CompanyCode",
+                  "PurchasingInfoRecord",
+                  "CountryOfOrigin",
+                  "CustomerPriceGroup",
+                  "ShippingCondition",
+                  "ProductSalesStatus",
+                  "SAP__Messages"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_slsmatllstgorexclsnrecord.v0001.SlsMatlLstgOrExclsnRecord_Type"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      },
+      "patch": {
+        "summary": "Update entity in SlsMatlLstgOrExclsnRecord",
+        "tags": [
+          "Condition Record"
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "New property values",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_slsmatllstgorexclsnrecord.v0001.SlsMatlLstgOrExclsnRecord_Type-update"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Success"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Delete entity from SlsMatlLstgOrExclsnRecord",
+        "tags": [
+          "Condition Record"
+        ],
+        "responses": {
+          "204": {
+            "description": "Success"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/$batch": {
+      "post": {
+        "summary": "Send a group of requests",
+        "description": "Group multiple requests into a single request payload, see [Batch Requests](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_BatchRequests).\n\n*Please note that \"Try it out\" is not supported for this request.*",
+        "tags": [
+          "Batch Requests"
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "Batch request",
+          "content": {
+            "multipart/mixed;boundary=request-separator": {
+              "schema": {
+                "type": "string"
+              },
+              "example": "--request-separator\nContent-Type: application/http\nContent-Transfer-Encoding: binary\n\nGET SlsMatlLstgOrExclsnRecord HTTP/1.1\nAccept: application/json\n\n\n--request-separator--"
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Batch response",
+            "content": {
+              "multipart/mixed": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "--response-separator\nContent-Type: application/http\n\nHTTP/1.1 200 OK\nContent-Type: application/json\n\n{...}\n--response-separator--"
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "com.sap.gateway.srvd_a2x.api_slsmatllstgorexclsnrecord.v0001.SlsMatlLstgOrExclsnRecord_Type": {
+        "type": "object",
+        "properties": {
+          "SlsMatlLstgOrExclsnRecordUUID": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef",
+            "title": "Material Listing/Exc",
+            "description": "Material Listing/Exclusion Condition Record UUID"
+          },
+          "ConditionApplication": {
+            "type": "string",
+            "maxLength": 2,
+            "title": "Application"
+          },
+          "ConditionType": {
+            "type": "string",
+            "maxLength": 4,
+            "title": "List/Excl.Type",
+            "description": "Material Listing/Exclusion Type"
+          },
+          "ConditionTable": {
+            "type": "string",
+            "maxLength": 3,
+            "title": "Condition Table"
+          },
+          "SalesOrganization": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 4,
+            "title": "Sales Organization"
+          },
+          "DistributionChannel": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 2,
+            "title": "Distribution Channel"
+          },
+          "Division": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 2,
+            "title": "Division"
+          },
+          "ConditionValidityEndDate": {
+            "type": "string",
+            "nullable": true,
+            "format": "date",
+            "example": "2017-04-13",
+            "title": "Valid To",
+            "description": "Validity end date of the condition record"
+          },
+          "ConditionValidityStartDate": {
+            "type": "string",
+            "nullable": true,
+            "format": "date",
+            "example": "2017-04-13",
+            "title": "Valid From",
+            "description": "Validity start date of the condition record"
+          },
+          "LastChangeDateTime": {
+            "type": "string",
+            "nullable": true,
+            "format": "date-time",
+            "example": "2017-04-13T15:51:04Z",
+            "title": "Time Stamp",
+            "description": "UTC Time Stamp in Long Form (YYYYMMDDhhmmssmmmuuun)"
+          },
+          "CustomerHierarchyNodeType": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 30,
+            "title": "Cust. Hier. Nd. Type",
+            "description": "Customer Hierarchy Node Type"
+          },
+          "CustomerHierarchyNodeID": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 40,
+            "title": "Cust. Hier. Node ID",
+            "description": "Customer Hierarchy Node ID"
+          },
+          "CustomerHierarchyRootNode": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 20,
+            "title": "CH Rt. Nd. ID",
+            "description": "Customer Hierarchy Root Node ID (Hier ID)"
+          },
+          "SDDocumentCategory": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 4,
+            "title": "SD Document Category"
+          },
+          "SalesDocumentType": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 4,
+            "title": "Sales Document Type"
+          },
+          "Customer": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 10,
+            "title": "Customer",
+            "description": "Customer number"
+          },
+          "CustomerGroup": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 2,
+            "title": "Customer Group"
+          },
+          "CustomerConditionGroup1": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 2,
+            "title": "Condition Group 1",
+            "description": "Customer Condition Group 1"
+          },
+          "CustomerConditionGroup2": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 2,
+            "title": "Condition Group 2",
+            "description": "Customer Condition Group 2"
+          },
+          "CustomerConditionGroup3": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 2,
+            "title": "Condition Group 3",
+            "description": "Customer Condition Group 3"
+          },
+          "CustomerConditionGroup4": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 2,
+            "title": "Condition Group 4",
+            "description": "Customer Condition Group 4"
+          },
+          "CustomerConditionGroup5": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 2,
+            "title": "Condition Group 5",
+            "description": "Customer Condition Group 5"
+          },
+          "AdditionalCustomerGroup1": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 3,
+            "title": "Customer Group 1"
+          },
+          "AdditionalCustomerGroup2": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 3,
+            "title": "Customer Group 2"
+          },
+          "AdditionalCustomerGroup3": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 3,
+            "title": "Customer Group 3"
+          },
+          "AdditionalCustomerGroup4": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 3,
+            "title": "Customer Group 4"
+          },
+          "AdditionalCustomerGroup5": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 3,
+            "title": "Customer Group 5"
+          },
+          "SoldToParty": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 10,
+            "title": "Sold-to Party"
+          },
+          "ShipToParty": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 10,
+            "title": "Ship-to Party"
+          },
+          "PayerParty": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 10,
+            "title": "Payer"
+          },
+          "SalesEmployee": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 8,
+            "title": "Sales Employee"
+          },
+          "ForwardingAgent": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 10,
+            "title": "Forwarding Agent"
+          },
+          "Product": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 40,
+            "title": "Product"
+          },
+          "ProductType": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 4,
+            "title": "Product Type"
+          },
+          "ProductGroup": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 9,
+            "title": "Product Group"
+          },
+          "UnitOfMeasure": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 3,
+            "title": "Unit of measure"
+          },
+          "MaterialPricingGroup": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 2,
+            "title": "Material Price Grp",
+            "description": "Material Price Group"
+          },
+          "OriginallyRequestedMaterial": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 40,
+            "title": "Material Entered"
+          },
+          "PricingReferenceMaterial": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 40,
+            "title": "Pricing Ref. Matl",
+            "description": "Pricing Reference Material"
+          },
+          "ProdUnivHierarchyNode": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 24,
+            "title": "Prod. Hier. Node",
+            "description": "Product Hierarchy Node"
+          },
+          "AdditionalMaterialGroup1": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 3,
+            "title": "Material Group 1"
+          },
+          "AdditionalMaterialGroup2": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 3,
+            "title": "Material Group 2"
+          },
+          "AdditionalMaterialGroup3": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 3,
+            "title": "Material Group 3"
+          },
+          "AdditionalMaterialGroup4": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 3,
+            "title": "Material Group 4"
+          },
+          "AdditionalMaterialGroup5": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 3,
+            "title": "Material Group 5"
+          },
+          "SalesOffice": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 4,
+            "title": "Sales Office"
+          },
+          "Plant": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 4,
+            "title": "Plant"
+          },
+          "PlantCounty": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 3,
+            "title": "County of Dlv. Plant",
+            "description": "County in which plant is located"
+          },
+          "PlantRegion": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 3,
+            "title": "Region of Dlv. Plant",
+            "description": "Region in which plant is located"
+          },
+          "PlantCity": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 4,
+            "title": "City of Deliv. Plant",
+            "description": "City in which plant is located"
+          },
+          "IncotermsClassification": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 3,
+            "title": "Incoterms",
+            "description": "Incoterms (Part 1)"
+          },
+          "IncotermsTransferLocation": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 28,
+            "title": "Incoterms (Part 2)"
+          },
+          "InternationalArticleNumber": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 18,
+            "title": "EAN/UPC",
+            "description": "International Article Number (EAN/UPC)"
+          },
+          "DepartureCountry": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 3,
+            "title": "Departure Ctry/Reg.",
+            "description": "Departure Country/Region (from which the goods are sent)"
+          },
+          "DestinationCountry": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 3,
+            "title": "Dest. Country/Region",
+            "description": "Destination Country/Region"
+          },
+          "Region": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 3,
+            "title": "Region",
+            "description": "Region (State, Province, County)"
+          },
+          "Batch": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 10,
+            "title": "Batch",
+            "description": "Batch Number"
+          },
+          "CompanyCode": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 4,
+            "title": "Company Code"
+          },
+          "PurchasingInfoRecord": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 10,
+            "title": "Purchasing Info Rec.",
+            "description": "Purchasing Info Record Number"
+          },
+          "CountryOfOrigin": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 3,
+            "title": "Cntry/Reg of Origin",
+            "description": "Country/Region of Origin of Material (Non-Preferential Ori.)"
+          },
+          "CustomerPriceGroup": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 2,
+            "title": "Customer Price Group"
+          },
+          "ShippingCondition": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 2,
+            "title": "Shipping Conditions"
+          },
+          "ProductSalesStatus": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 2,
+            "title": "DChain-spec. status",
+            "description": "Distribution-chain-specific material status"
+          },
+          "SAP__Messages": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_slsmatllstgorexclsnrecord.v0001.SAP__Message"
+            }
+          }
+        },
+        "title": "Condition Record"
+      },
+      "com.sap.gateway.srvd_a2x.api_slsmatllstgorexclsnrecord.v0001.SlsMatlLstgOrExclsnRecord_Type-create": {
+        "type": "object",
+        "properties": {
+          "ConditionType": {
+            "type": "string",
+            "maxLength": 4,
+            "title": "List/Excl.Type",
+            "description": "Material Listing/Exclusion Type"
+          },
+          "ConditionTable": {
+            "type": "string",
+            "maxLength": 3,
+            "title": "Condition Table"
+          },
+          "SalesOrganization": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 4,
+            "title": "Sales Organization"
+          },
+          "DistributionChannel": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 2,
+            "title": "Distribution Channel"
+          },
+          "Division": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 2,
+            "title": "Division"
+          },
+          "ConditionValidityEndDate": {
+            "type": "string",
+            "nullable": true,
+            "format": "date",
+            "example": "2017-04-13",
+            "title": "Valid To",
+            "description": "Validity end date of the condition record"
+          },
+          "ConditionValidityStartDate": {
+            "type": "string",
+            "nullable": true,
+            "format": "date",
+            "example": "2017-04-13",
+            "title": "Valid From",
+            "description": "Validity start date of the condition record"
+          },
+          "CustomerHierarchyNodeType": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 30,
+            "title": "Cust. Hier. Nd. Type",
+            "description": "Customer Hierarchy Node Type"
+          },
+          "CustomerHierarchyNodeID": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 40,
+            "title": "Cust. Hier. Node ID",
+            "description": "Customer Hierarchy Node ID"
+          },
+          "CustomerHierarchyRootNode": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 20,
+            "title": "CH Rt. Nd. ID",
+            "description": "Customer Hierarchy Root Node ID (Hier ID)"
+          },
+          "SDDocumentCategory": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 4,
+            "title": "SD Document Category"
+          },
+          "SalesDocumentType": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 4,
+            "title": "Sales Document Type"
+          },
+          "Customer": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 10,
+            "title": "Customer",
+            "description": "Customer number"
+          },
+          "CustomerGroup": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 2,
+            "title": "Customer Group"
+          },
+          "CustomerConditionGroup1": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 2,
+            "title": "Condition Group 1",
+            "description": "Customer Condition Group 1"
+          },
+          "CustomerConditionGroup2": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 2,
+            "title": "Condition Group 2",
+            "description": "Customer Condition Group 2"
+          },
+          "CustomerConditionGroup3": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 2,
+            "title": "Condition Group 3",
+            "description": "Customer Condition Group 3"
+          },
+          "CustomerConditionGroup4": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 2,
+            "title": "Condition Group 4",
+            "description": "Customer Condition Group 4"
+          },
+          "CustomerConditionGroup5": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 2,
+            "title": "Condition Group 5",
+            "description": "Customer Condition Group 5"
+          },
+          "AdditionalCustomerGroup1": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 3,
+            "title": "Customer Group 1"
+          },
+          "AdditionalCustomerGroup2": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 3,
+            "title": "Customer Group 2"
+          },
+          "AdditionalCustomerGroup3": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 3,
+            "title": "Customer Group 3"
+          },
+          "AdditionalCustomerGroup4": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 3,
+            "title": "Customer Group 4"
+          },
+          "AdditionalCustomerGroup5": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 3,
+            "title": "Customer Group 5"
+          },
+          "SoldToParty": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 10,
+            "title": "Sold-to Party"
+          },
+          "ShipToParty": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 10,
+            "title": "Ship-to Party"
+          },
+          "PayerParty": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 10,
+            "title": "Payer"
+          },
+          "SalesEmployee": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 8,
+            "title": "Sales Employee"
+          },
+          "ForwardingAgent": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 10,
+            "title": "Forwarding Agent"
+          },
+          "Product": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 40,
+            "title": "Product"
+          },
+          "ProductType": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 4,
+            "title": "Product Type"
+          },
+          "ProductGroup": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 9,
+            "title": "Product Group"
+          },
+          "UnitOfMeasure": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 3,
+            "title": "Unit of measure"
+          },
+          "MaterialPricingGroup": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 2,
+            "title": "Material Price Grp",
+            "description": "Material Price Group"
+          },
+          "OriginallyRequestedMaterial": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 40,
+            "title": "Material Entered"
+          },
+          "PricingReferenceMaterial": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 40,
+            "title": "Pricing Ref. Matl",
+            "description": "Pricing Reference Material"
+          },
+          "ProdUnivHierarchyNode": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 24,
+            "title": "Prod. Hier. Node",
+            "description": "Product Hierarchy Node"
+          },
+          "AdditionalMaterialGroup1": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 3,
+            "title": "Material Group 1"
+          },
+          "AdditionalMaterialGroup2": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 3,
+            "title": "Material Group 2"
+          },
+          "AdditionalMaterialGroup3": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 3,
+            "title": "Material Group 3"
+          },
+          "AdditionalMaterialGroup4": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 3,
+            "title": "Material Group 4"
+          },
+          "AdditionalMaterialGroup5": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 3,
+            "title": "Material Group 5"
+          },
+          "SalesOffice": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 4,
+            "title": "Sales Office"
+          },
+          "Plant": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 4,
+            "title": "Plant"
+          },
+          "PlantCounty": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 3,
+            "title": "County of Dlv. Plant",
+            "description": "County in which plant is located"
+          },
+          "PlantRegion": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 3,
+            "title": "Region of Dlv. Plant",
+            "description": "Region in which plant is located"
+          },
+          "PlantCity": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 4,
+            "title": "City of Deliv. Plant",
+            "description": "City in which plant is located"
+          },
+          "IncotermsClassification": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 3,
+            "title": "Incoterms",
+            "description": "Incoterms (Part 1)"
+          },
+          "IncotermsTransferLocation": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 28,
+            "title": "Incoterms (Part 2)"
+          },
+          "InternationalArticleNumber": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 18,
+            "title": "EAN/UPC",
+            "description": "International Article Number (EAN/UPC)"
+          },
+          "DepartureCountry": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 3,
+            "title": "Departure Ctry/Reg.",
+            "description": "Departure Country/Region (from which the goods are sent)"
+          },
+          "DestinationCountry": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 3,
+            "title": "Dest. Country/Region",
+            "description": "Destination Country/Region"
+          },
+          "Region": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 3,
+            "title": "Region",
+            "description": "Region (State, Province, County)"
+          },
+          "Batch": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 10,
+            "title": "Batch",
+            "description": "Batch Number"
+          },
+          "CompanyCode": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 4,
+            "title": "Company Code"
+          },
+          "PurchasingInfoRecord": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 10,
+            "title": "Purchasing Info Rec.",
+            "description": "Purchasing Info Record Number"
+          },
+          "CountryOfOrigin": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 3,
+            "title": "Cntry/Reg of Origin",
+            "description": "Country/Region of Origin of Material (Non-Preferential Ori.)"
+          },
+          "CustomerPriceGroup": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 2,
+            "title": "Customer Price Group"
+          },
+          "ShippingCondition": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 2,
+            "title": "Shipping Conditions"
+          },
+          "ProductSalesStatus": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 2,
+            "title": "DChain-spec. status",
+            "description": "Distribution-chain-specific material status"
+          },
+          "SAP__Messages": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_slsmatllstgorexclsnrecord.v0001.SAP__Message-create"
+            }
+          }
+        },
+        "title": "Condition Record (for create)"
+      },
+      "com.sap.gateway.srvd_a2x.api_slsmatllstgorexclsnrecord.v0001.SlsMatlLstgOrExclsnRecord_Type-update": {
+        "type": "object",
+        "properties": {
+          "SalesOrganization": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 4,
+            "title": "Sales Organization"
+          },
+          "DistributionChannel": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 2,
+            "title": "Distribution Channel"
+          },
+          "Division": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 2,
+            "title": "Division"
+          },
+          "ConditionValidityEndDate": {
+            "type": "string",
+            "nullable": true,
+            "format": "date",
+            "example": "2017-04-13",
+            "title": "Valid To",
+            "description": "Validity end date of the condition record"
+          },
+          "ConditionValidityStartDate": {
+            "type": "string",
+            "nullable": true,
+            "format": "date",
+            "example": "2017-04-13",
+            "title": "Valid From",
+            "description": "Validity start date of the condition record"
+          },
+          "CustomerHierarchyNodeType": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 30,
+            "title": "Cust. Hier. Nd. Type",
+            "description": "Customer Hierarchy Node Type"
+          },
+          "CustomerHierarchyNodeID": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 40,
+            "title": "Cust. Hier. Node ID",
+            "description": "Customer Hierarchy Node ID"
+          },
+          "CustomerHierarchyRootNode": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 20,
+            "title": "CH Rt. Nd. ID",
+            "description": "Customer Hierarchy Root Node ID (Hier ID)"
+          },
+          "SDDocumentCategory": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 4,
+            "title": "SD Document Category"
+          },
+          "SalesDocumentType": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 4,
+            "title": "Sales Document Type"
+          },
+          "Customer": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 10,
+            "title": "Customer",
+            "description": "Customer number"
+          },
+          "CustomerGroup": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 2,
+            "title": "Customer Group"
+          },
+          "CustomerConditionGroup1": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 2,
+            "title": "Condition Group 1",
+            "description": "Customer Condition Group 1"
+          },
+          "CustomerConditionGroup2": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 2,
+            "title": "Condition Group 2",
+            "description": "Customer Condition Group 2"
+          },
+          "CustomerConditionGroup3": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 2,
+            "title": "Condition Group 3",
+            "description": "Customer Condition Group 3"
+          },
+          "CustomerConditionGroup4": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 2,
+            "title": "Condition Group 4",
+            "description": "Customer Condition Group 4"
+          },
+          "CustomerConditionGroup5": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 2,
+            "title": "Condition Group 5",
+            "description": "Customer Condition Group 5"
+          },
+          "AdditionalCustomerGroup1": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 3,
+            "title": "Customer Group 1"
+          },
+          "AdditionalCustomerGroup2": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 3,
+            "title": "Customer Group 2"
+          },
+          "AdditionalCustomerGroup3": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 3,
+            "title": "Customer Group 3"
+          },
+          "AdditionalCustomerGroup4": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 3,
+            "title": "Customer Group 4"
+          },
+          "AdditionalCustomerGroup5": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 3,
+            "title": "Customer Group 5"
+          },
+          "SoldToParty": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 10,
+            "title": "Sold-to Party"
+          },
+          "ShipToParty": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 10,
+            "title": "Ship-to Party"
+          },
+          "PayerParty": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 10,
+            "title": "Payer"
+          },
+          "SalesEmployee": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 8,
+            "title": "Sales Employee"
+          },
+          "ForwardingAgent": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 10,
+            "title": "Forwarding Agent"
+          },
+          "Product": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 40,
+            "title": "Product"
+          },
+          "ProductType": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 4,
+            "title": "Product Type"
+          },
+          "ProductGroup": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 9,
+            "title": "Product Group"
+          },
+          "UnitOfMeasure": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 3,
+            "title": "Unit of measure"
+          },
+          "MaterialPricingGroup": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 2,
+            "title": "Material Price Grp",
+            "description": "Material Price Group"
+          },
+          "OriginallyRequestedMaterial": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 40,
+            "title": "Material Entered"
+          },
+          "PricingReferenceMaterial": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 40,
+            "title": "Pricing Ref. Matl",
+            "description": "Pricing Reference Material"
+          },
+          "ProdUnivHierarchyNode": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 24,
+            "title": "Prod. Hier. Node",
+            "description": "Product Hierarchy Node"
+          },
+          "AdditionalMaterialGroup1": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 3,
+            "title": "Material Group 1"
+          },
+          "AdditionalMaterialGroup2": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 3,
+            "title": "Material Group 2"
+          },
+          "AdditionalMaterialGroup3": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 3,
+            "title": "Material Group 3"
+          },
+          "AdditionalMaterialGroup4": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 3,
+            "title": "Material Group 4"
+          },
+          "AdditionalMaterialGroup5": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 3,
+            "title": "Material Group 5"
+          },
+          "SalesOffice": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 4,
+            "title": "Sales Office"
+          },
+          "Plant": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 4,
+            "title": "Plant"
+          },
+          "PlantCounty": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 3,
+            "title": "County of Dlv. Plant",
+            "description": "County in which plant is located"
+          },
+          "PlantRegion": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 3,
+            "title": "Region of Dlv. Plant",
+            "description": "Region in which plant is located"
+          },
+          "PlantCity": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 4,
+            "title": "City of Deliv. Plant",
+            "description": "City in which plant is located"
+          },
+          "IncotermsClassification": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 3,
+            "title": "Incoterms",
+            "description": "Incoterms (Part 1)"
+          },
+          "IncotermsTransferLocation": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 28,
+            "title": "Incoterms (Part 2)"
+          },
+          "InternationalArticleNumber": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 18,
+            "title": "EAN/UPC",
+            "description": "International Article Number (EAN/UPC)"
+          },
+          "DepartureCountry": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 3,
+            "title": "Departure Ctry/Reg.",
+            "description": "Departure Country/Region (from which the goods are sent)"
+          },
+          "DestinationCountry": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 3,
+            "title": "Dest. Country/Region",
+            "description": "Destination Country/Region"
+          },
+          "Region": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 3,
+            "title": "Region",
+            "description": "Region (State, Province, County)"
+          },
+          "Batch": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 10,
+            "title": "Batch",
+            "description": "Batch Number"
+          },
+          "CompanyCode": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 4,
+            "title": "Company Code"
+          },
+          "PurchasingInfoRecord": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 10,
+            "title": "Purchasing Info Rec.",
+            "description": "Purchasing Info Record Number"
+          },
+          "CountryOfOrigin": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 3,
+            "title": "Cntry/Reg of Origin",
+            "description": "Country/Region of Origin of Material (Non-Preferential Ori.)"
+          },
+          "CustomerPriceGroup": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 2,
+            "title": "Customer Price Group"
+          },
+          "ShippingCondition": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 2,
+            "title": "Shipping Conditions"
+          },
+          "ProductSalesStatus": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 2,
+            "title": "DChain-spec. status",
+            "description": "Distribution-chain-specific material status"
+          },
+          "SAP__Messages": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_slsmatllstgorexclsnrecord.v0001.SAP__Message-update"
+            }
+          }
+        },
+        "title": "Condition Record (for update)"
+      },
+      "com.sap.gateway.srvd_a2x.api_slsmatllstgorexclsnrecord.v0001.SAP__Message": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "target": {
+            "type": "string",
+            "nullable": true
+          },
+          "additionalTargets": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "transition": {
+            "type": "boolean"
+          },
+          "numericSeverity": {
+            "type": "integer",
+            "format": "uint8"
+          },
+          "longtextUrl": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "title": "SAP__Message"
+      },
+      "com.sap.gateway.srvd_a2x.api_slsmatllstgorexclsnrecord.v0001.SAP__Message-create": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "target": {
+            "type": "string",
+            "nullable": true
+          },
+          "additionalTargets": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "transition": {
+            "type": "boolean"
+          },
+          "numericSeverity": {
+            "type": "integer",
+            "format": "uint8"
+          },
+          "longtextUrl": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "title": "SAP__Message (for create)"
+      },
+      "com.sap.gateway.srvd_a2x.api_slsmatllstgorexclsnrecord.v0001.SAP__Message-update": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "target": {
+            "type": "string",
+            "nullable": true
+          },
+          "additionalTargets": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "transition": {
+            "type": "boolean"
+          },
+          "numericSeverity": {
+            "type": "integer",
+            "format": "uint8"
+          },
+          "longtextUrl": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "title": "SAP__Message (for update)"
+      },
+      "count": {
+        "anyOf": [
+          {
+            "type": "number"
+          },
+          {
+            "type": "string"
+          }
+        ],
+        "description": "The number of entities in the collection. Available when using the [$count](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptioncount) query option."
+      },
+      "error": {
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "properties": {
+          "error": {
+            "type": "object",
+            "required": [
+              "code",
+              "message"
+            ],
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "target": {
+                "type": "string"
+              },
+              "details": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "code",
+                    "message"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "target": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "innererror": {
+                "type": "object",
+                "description": "The structure of this object is service-specific"
+              }
+            }
+          }
+        }
+      }
+    },
+    "parameters": {
+      "top": {
+        "name": "$top",
+        "in": "query",
+        "description": "Show only the first n items, see [Paging - Top](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptiontop)",
+        "schema": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "example": 50
+      },
+      "skip": {
+        "name": "$skip",
+        "in": "query",
+        "description": "Skip the first n items, see [Paging - Skip](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionskip)",
+        "schema": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "count": {
+        "name": "$count",
+        "in": "query",
+        "description": "Include count of items, see [Count](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptioncount)",
+        "schema": {
+          "type": "boolean"
+        }
+      },
+      "search": {
+        "name": "$search",
+        "in": "query",
+        "description": "Search items by search phrases, see [Searching](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionsearch)",
+        "schema": {
+          "type": "string"
+        }
+      }
+    },
+    "responses": {
+      "error": {
+        "description": "Error",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/error"
+            }
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "BasicAuth": {
+        "type": "http",
+        "scheme": "basic"
+      }
+    }
+  },
+  "security": [
+    {
+      "BasicAuth": []
+    }
+  ]
+}

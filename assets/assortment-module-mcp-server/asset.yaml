@@ -1,0 +1,11 @@
+apiVersion: asset.sap/v1
+kind: Asset
+
+metadata:
+  name: assortment-module-mcp-server
+  version: 1.0.0
+  description: MCP server for SAP S/4HANA Assortment Module (A2X) API
+  ordId: sap.mcp/assortment_module_a2x
+  translation: mcp-translation/translation.json
+
+type: mcp-server

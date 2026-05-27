@@ -1,0 +1,437 @@
+{
+  "servers": {
+    "assortment-module": {
+      "mcp_server_name": "sap.mcp/assortment_module_a2x",
+      "description": "MCP server for SAP S/4HANA Assortment Module (A2X) API — manages explicit assortment modules, product assignments, and site-level assortment users.",
+      "tools": {
+        "GET_ExplicitAssortmentModule": {
+          "description": "Get list of Explicit Assortment Modules",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "top": { "type": "string", "description": "Maximum number of items to return" },
+              "skip": { "type": "string", "description": "Number of items to skip" },
+              "filter": { "type": "string", "description": "OData filter expression" },
+              "select": { "type": "string", "description": "Comma-separated fields to return" }
+            },
+            "required": []
+          },
+          "mock_response": {
+            "value": [
+              {
+                "AssortmentModuleUUID": "a1b2c3d4-0001-0001-0001-000000000001",
+                "AssortmentModuleName": "ASSTMT-CORE-DE",
+                "AssortmentModuleDescription": "Core Assortment Germany",
+                "ValidityStartDate": "/Date(1609459200000)/",
+                "ValidityEndDate": "/Date(9999999999000)/"
+              },
+              {
+                "AssortmentModuleUUID": "a1b2c3d4-0002-0002-0002-000000000002",
+                "AssortmentModuleName": "ASSTMT-FASHION-DE",
+                "AssortmentModuleDescription": "Fashion Assortment Germany",
+                "ValidityStartDate": "/Date(1640995200000)/",
+                "ValidityEndDate": "/Date(9999999999000)/"
+              }
+            ]
+          }
+        },
+        "GET_ExplicitAssortmentModule_AssortmentModuleUUID": {
+          "description": "Get a single Explicit Assortment Module by UUID",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "AssortmentModuleUUID": { "type": "string", "description": "UUID of the assortment module" }
+            },
+            "required": ["AssortmentModuleUUID"]
+          },
+          "mock_response": {
+            "AssortmentModuleUUID": "a1b2c3d4-0001-0001-0001-000000000001",
+            "AssortmentModuleName": "ASSTMT-CORE-DE",
+            "AssortmentModuleDescription": "Core Assortment Germany",
+            "ValidityStartDate": "/Date(1609459200000)/",
+            "ValidityEndDate": "/Date(9999999999000)/"
+          }
+        },
+        "GET_ExplicitAssortmentModule_AssortmentModuleUUID__Product": {
+          "description": "Get products assigned to an assortment module",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "AssortmentModuleUUID": { "type": "string", "description": "UUID of the assortment module" },
+              "top": { "type": "string", "description": "Maximum number of items to return" },
+              "filter": { "type": "string", "description": "OData filter expression" }
+            },
+            "required": ["AssortmentModuleUUID"]
+          },
+          "mock_response": {
+            "value": [
+              {
+                "AssortmentModuleUUID": "a1b2c3d4-0001-0001-0001-000000000001",
+                "Product": "ART-1234",
+                "ProductDescription": "Blue Jacket M",
+                "AssortmentModuleName": "ASSTMT-CORE-DE",
+                "ValidityStartDate": "/Date(1609459200000)/",
+                "ValidityEndDate": "/Date(9999999999000)/"
+              },
+              {
+                "AssortmentModuleUUID": "a1b2c3d4-0001-0001-0001-000000000001",
+                "Product": "ART-5678",
+                "ProductDescription": "Blue Jacket L",
+                "AssortmentModuleName": "ASSTMT-CORE-DE",
+                "ValidityStartDate": "/Date(1609459200000)/",
+                "ValidityEndDate": "/Date(9999999999000)/"
+              }
+            ]
+          }
+        },
+        "GET_ProductToExplicitAssortmentMdl": {
+          "description": "Get assortment module assignments for a product (check if article is in assortment)",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "top": { "type": "string", "description": "Maximum number of items to return" },
+              "filter": { "type": "string", "description": "OData filter expression — use Product eq 'ART-1234' to filter by article" },
+              "select": { "type": "string", "description": "Comma-separated fields to return" }
+            },
+            "required": []
+          },
+          "mock_response": {
+            "value": [
+              {
+                "AssortmentModuleUUID": "a1b2c3d4-0001-0001-0001-000000000001",
+                "Product": "ART-1234",
+                "AssortmentModuleName": "ASSTMT-CORE-DE",
+                "AssortmentModuleDescription": "Core Assortment Germany",
+                "ValidityStartDate": "/Date(1609459200000)/",
+                "ValidityEndDate": "/Date(9999999999000)/"
+              }
+            ]
+          }
+        },
+        "GET_ExplicitAssortmentModuleUser": {
+          "description": "Get sites/users (stores) assigned to an assortment module",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "top": { "type": "string", "description": "Maximum number of items to return" },
+              "filter": { "type": "string", "description": "OData filter expression — use AssortmentModuleUUID eq '...' to filter by module" }
+            },
+            "required": []
+          },
+          "mock_response": {
+            "value": [
+              {
+                "AssortmentModuleUUID": "a1b2c3d4-0001-0001-0001-000000000001",
+                "AssortmentModuleUser": "STORE01",
+                "ValidityStartDate": "/Date(1609459200000)/",
+                "ValidityEndDate": "/Date(9999999999000)/"
+              },
+              {
+                "AssortmentModuleUUID": "a1b2c3d4-0001-0001-0001-000000000001",
+                "AssortmentModuleUser": "STORE02",
+                "ValidityStartDate": "/Date(1609459200000)/",
+                "ValidityEndDate": "/Date(9999999999000)/"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "sales-listing-exclusion": {
+      "mcp_server_name": "sap.mcp/condition_record_for_sales_material_listing_and_exclusion_a2x",
+      "description": "MCP server for SAP S/4HANA Sales Material Listing and Exclusion (A2X) API — manages listing condition records that control which articles are available at which sites.",
+      "tools": {
+        "GET_SlsMatlLstgOrExclsnRecord": {
+          "description": "Get list of sales material listing or exclusion condition records",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "top": { "type": "string", "description": "Maximum number of items to return (max 100)" },
+              "skip": { "type": "string", "description": "Number of items to skip" },
+              "filter": { "type": "string", "description": "OData filter — e.g. Material eq 'ART-1234' and SalesOrganization eq 'STORE01'" },
+              "select": { "type": "string", "description": "Comma-separated fields to return" }
+            },
+            "required": []
+          },
+          "mock_response": {
+            "value": [
+              {
+                "SlsMatlLstgOrExclsnRecordUUID": "ffe1c2d3-0001-0001-0001-aabbccdd0001",
+                "ConditionTable": "001",
+                "ConditionType": "EL01",
+                "SalesOrganization": "STORE01",
+                "DistributionChannel": "10",
+                "Material": "ART-1234",
+                "ValidityStartDate": "/Date(1672531200000)/",
+                "ValidityEndDate": "/Date(9999999999000)/",
+                "ConditionRecordCategory": "L",
+                "CreationDate": "/Date(1672531200000)/"
+              },
+              {
+                "SlsMatlLstgOrExclsnRecordUUID": "ffe1c2d3-0002-0002-0002-aabbccdd0002",
+                "ConditionTable": "001",
+                "ConditionType": "EL01",
+                "SalesOrganization": "STORE02",
+                "DistributionChannel": "10",
+                "Material": "ART-5678",
+                "ValidityStartDate": "/Date(1672531200000)/",
+                "ValidityEndDate": "/Date(9999999999000)/",
+                "ConditionRecordCategory": "L",
+                "CreationDate": "/Date(1672531200000)/"
+              }
+            ]
+          }
+        },
+        "GET_SlsMatlLstgOrExclsnRecord_SlsMatlLstgOrExclsnRecordUUID": {
+          "description": "Get a single sales material listing/exclusion condition record by UUID",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "SlsMatlLstgOrExclsnRecordUUID": { "type": "string", "description": "UUID of the condition record" }
+            },
+            "required": ["SlsMatlLstgOrExclsnRecordUUID"]
+          },
+          "mock_response": {
+            "SlsMatlLstgOrExclsnRecordUUID": "ffe1c2d3-0001-0001-0001-aabbccdd0001",
+            "ConditionTable": "001",
+            "ConditionType": "EL01",
+            "SalesOrganization": "STORE01",
+            "DistributionChannel": "10",
+            "Material": "ART-1234",
+            "ValidityStartDate": "/Date(1672531200000)/",
+            "ValidityEndDate": "/Date(9999999999000)/",
+            "ConditionRecordCategory": "L",
+            "CreationDate": "/Date(1672531200000)/"
+          }
+        },
+        "POST_SlsMatlLstgOrExclsnRecord": {
+          "description": "Create a new sales material listing condition record (LIST an article at a site)",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "ConditionTable": { "type": "string", "description": "Condition table number (e.g. '001')" },
+              "ConditionType": { "type": "string", "description": "Condition type (e.g. 'EL01' for listing)" },
+              "SalesOrganization": { "type": "string", "description": "Sales organization / site ID" },
+              "DistributionChannel": { "type": "string", "description": "Distribution channel (e.g. '10')" },
+              "Material": { "type": "string", "description": "Article/material number to list" },
+              "ValidityStartDate": { "type": "string", "description": "Listing validity start in SAP date format /Date(timestamp)/" },
+              "ValidityEndDate": { "type": "string", "description": "Listing validity end date (optional)" },
+              "ConditionRecordCategory": { "type": "string", "description": "'L' for listing, 'E' for exclusion" }
+            },
+            "required": ["ConditionTable", "ConditionType", "SalesOrganization", "Material", "ValidityStartDate"]
+          },
+          "mock_response": {
+            "SlsMatlLstgOrExclsnRecordUUID": "ffe1c2d3-9999-9999-9999-aabbccdd9999",
+            "ConditionTable": "001",
+            "ConditionType": "EL01",
+            "SalesOrganization": "STORE01",
+            "DistributionChannel": "10",
+            "Material": "ART-1234",
+            "ValidityStartDate": "/Date(1672531200000)/",
+            "ValidityEndDate": "/Date(9999999999000)/",
+            "ConditionRecordCategory": "L",
+            "CreationDate": "/Date(1748908800000)/"
+          }
+        },
+        "DELETE_SlsMatlLstgOrExclsnRecord_SlsMatlLstgOrExclsnRecordUUID": {
+          "description": "Delete a listing condition record by UUID (DELIST an article from a site)",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "SlsMatlLstgOrExclsnRecordUUID": { "type": "string", "description": "UUID of the listing condition record to delete" }
+            },
+            "required": ["SlsMatlLstgOrExclsnRecordUUID"]
+          },
+          "mock_response": {}
+        },
+        "PATCH_SlsMatlLstgOrExclsnRecord_SlsMatlLstgOrExclsnRecordUUID": {
+          "description": "Update a listing condition record (e.g. change validity end date)",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "SlsMatlLstgOrExclsnRecordUUID": { "type": "string", "description": "UUID of the condition record" },
+              "ValidityEndDate": { "type": "string", "description": "New validity end date" }
+            },
+            "required": ["SlsMatlLstgOrExclsnRecordUUID"]
+          },
+          "mock_response": {
+            "SlsMatlLstgOrExclsnRecordUUID": "ffe1c2d3-0001-0001-0001-aabbccdd0001",
+            "ValidityEndDate": "/Date(1780444800000)/"
+          }
+        },
+        "POST__batch": {
+          "description": "Send a batch request for multiple listing/exclusion operations",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "batch_body": { "type": "string", "description": "OData batch request body" }
+            },
+            "required": ["batch_body"]
+          },
+          "mock_response": {
+            "responses": [
+              { "id": "1", "status": 201, "body": { "SlsMatlLstgOrExclsnRecordUUID": "ffe1c2d3-0001-0001-0001-aabbccdd0001" } }
+            ]
+          }
+        }
+      }
+    },
+    "merchandise-category": {
+      "mcp_server_name": "sap.mcp/merchandise_category_a2x",
+      "description": "MCP server for SAP S/4HANA Merchandise Category (A2X) API — provides article classification hierarchy, category characteristics, and attribute restrictions for article resolution.",
+      "tools": {
+        "GET_MerchandiseCategory": {
+          "description": "Get list of merchandise categories (article classification hierarchy)",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "top": { "type": "string", "description": "Maximum number of items to return (max 100)" },
+              "skip": { "type": "string", "description": "Number of items to skip" },
+              "filter": { "type": "string", "description": "OData filter — e.g. MerchandiseCategory eq 'FASHION-OUTER'" },
+              "select": { "type": "string", "description": "Comma-separated fields to return" }
+            },
+            "required": []
+          },
+          "mock_response": {
+            "value": [
+              {
+                "MerchandiseCategory": "FASHION-OUTER",
+                "MerchandiseCategoryHierarchy": "FASHION",
+                "CreationDate": "/Date(1609459200000)/",
+                "LastChangeDate": "/Date(1672531200000)/"
+              },
+              {
+                "MerchandiseCategory": "FASHION-ACCESSORIES",
+                "MerchandiseCategoryHierarchy": "FASHION",
+                "CreationDate": "/Date(1609459200000)/",
+                "LastChangeDate": "/Date(1672531200000)/"
+              }
+            ]
+          }
+        },
+        "GET_MerchandiseCategory_MerchandiseCategory": {
+          "description": "Get a single merchandise category by key",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "MerchandiseCategory": { "type": "string", "description": "Merchandise category code" }
+            },
+            "required": ["MerchandiseCategory"]
+          },
+          "mock_response": {
+            "MerchandiseCategory": "FASHION-OUTER",
+            "MerchandiseCategoryHierarchy": "FASHION",
+            "CreationDate": "/Date(1609459200000)/",
+            "LastChangeDate": "/Date(1672531200000)/"
+          }
+        },
+        "GET_MerchandiseCategoryText": {
+          "description": "Get merchandise category texts/descriptions in a specific language",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "top": { "type": "string", "description": "Maximum number of items to return" },
+              "filter": { "type": "string", "description": "OData filter — e.g. Language eq 'EN'" },
+              "select": { "type": "string", "description": "Comma-separated fields to return" }
+            },
+            "required": []
+          },
+          "mock_response": {
+            "value": [
+              {
+                "MerchandiseCategory": "FASHION-OUTER",
+                "Language": "EN",
+                "MerchandiseCategoryName": "Outerwear Fashion"
+              },
+              {
+                "MerchandiseCategory": "FASHION-ACCESSORIES",
+                "Language": "EN",
+                "MerchandiseCategoryName": "Fashion Accessories"
+              }
+            ]
+          }
+        },
+        "GET_MrchdsCatCharacteristic": {
+          "description": "Get characteristics (attributes like color, size) assigned to a merchandise category",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "top": { "type": "string", "description": "Maximum number of items to return" },
+              "filter": { "type": "string", "description": "OData filter — e.g. MerchandiseCategory eq 'FASHION-OUTER'" }
+            },
+            "required": []
+          },
+          "mock_response": {
+            "value": [
+              {
+                "MerchandiseCategory": "FASHION-OUTER",
+                "Characteristic": "ZCOLOR",
+                "CharacteristicDescription": "Color"
+              },
+              {
+                "MerchandiseCategory": "FASHION-OUTER",
+                "Characteristic": "ZSIZE",
+                "CharacteristicDescription": "Size"
+              },
+              {
+                "MerchandiseCategory": "FASHION-OUTER",
+                "Characteristic": "ZVENDOR",
+                "CharacteristicDescription": "Vendor"
+              }
+            ]
+          }
+        },
+        "GET_MrchdsCatCharcValRstrcn": {
+          "description": "Get allowed characteristic value restrictions for a merchandise category attribute",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "top": { "type": "string", "description": "Maximum number of items to return" },
+              "filter": { "type": "string", "description": "OData filter — e.g. MerchandiseCategory eq 'FASHION-OUTER' and Characteristic eq 'ZCOLOR'" }
+            },
+            "required": []
+          },
+          "mock_response": {
+            "value": [
+              {
+                "MerchandiseCategory": "FASHION-OUTER",
+                "Characteristic": "ZCOLOR",
+                "ClfnCharcValuePositionNumber": "0001",
+                "CharcValue": "BLUE",
+                "CharcValueDescription": "Blue"
+              },
+              {
+                "MerchandiseCategory": "FASHION-OUTER",
+                "Characteristic": "ZCOLOR",
+                "ClfnCharcValuePositionNumber": "0002",
+                "CharcValue": "RED",
+                "CharcValueDescription": "Red"
+              },
+              {
+                "MerchandiseCategory": "FASHION-OUTER",
+                "Characteristic": "ZSIZE",
+                "ClfnCharcValuePositionNumber": "0001",
+                "CharcValue": "M",
+                "CharcValueDescription": "Medium"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "metadata": {
+    "version": "1.0.0",
+    "created_for_agent": "article-listing-agent",
+    "mock_mode": true,
+    "deterministic": true,
+    "total_servers": 3,
+    "total_tools": 16,
+    "generated_from": [
+      "assets/assortment-module-mcp-server/mcp-translation/translation.json",
+      "assets/sales-listing-exclusion-mcp-server/mcp-translation/translation.json",
+      "assets/merchandise-category-mcp-server/mcp-translation/translation.json"
+    ],
+    "generation_date": "2026-05-22"
+  }
+}

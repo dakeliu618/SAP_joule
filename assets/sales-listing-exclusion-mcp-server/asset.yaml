@@ -1,0 +1,11 @@
+apiVersion: asset.sap/v1
+kind: Asset
+
+metadata:
+  name: sales-listing-exclusion-mcp-server
+  version: 1.0.0
+  description: MCP server for SAP S/4HANA Sales Material Listing and Exclusion (A2X) API
+  ordId: sap.mcp/condition_record_for_sales_material_listing_and_exclusion_a2x
+  translation: mcp-translation/translation.json
+
+type: mcp-server

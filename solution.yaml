@@ -1,0 +1,13 @@
+apiVersion: solution.sap/v1
+kind: Solution
+
+metadata:
+  name: article-listing-agent-1a082
+  version: 1.0.0
+  description: AI agent for managing article listings at retail sites — validates listing status, executes listing/delisting operations by article attributes, and proactively detects slow-moving articles to propose delisting.
+
+assets:
+  - ref: ./assets/article-listing-agent/asset.yaml
+  - ref: ./assets/assortment-module-mcp-server/asset.yaml
+  - ref: ./assets/sales-listing-exclusion-mcp-server/asset.yaml
+  - ref: ./assets/merchandise-category-mcp-server/asset.yaml

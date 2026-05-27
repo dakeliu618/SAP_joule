@@ -1,0 +1,4687 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Assortment Module (A2X)",
+    "version": "2.0.0",
+    "description": "You can use this service to manage assortment modules for defining relationships between products and assortment users.\r\nOn each API call, you can perform the following operations: \r\n* You can create assortment modules and assortment module versions as deep entities.\r\n* You can create language-dependent descriptions of assortment module versions, product assignments to assortment module versions (either for existing versions or along with new versions), assortment user assignments to assortment modules, and product exclusions from assortment modules for assortment users.\r\n* You can read assortment modules, assortment module versions, language-dependent descriptions of assortment module versions, product assignments to assortment modules, product assignments to assortment module versions, assortment user assignments to assortment modules, and product exclusions for assortment users. You can either apply any of the filters provided or read all the existing data.\r\n* You can update assortment module versions, language-dependent descriptions of assortment module versions, and product assignments to assortment module versions, more specifically, you can update the appropriate fields if they are modifiable.\r\n* You can delete assortment modules, assortment module versions, language-dependent descriptions of assortment module versions, product assignments to assortment module versions, assortment user assignments to assortment modules, and product exclusions for assortment users. If the entities to be deleted relate to other entities, these related ones are also deleted automatically.\r\n* You can replace products with follow-on products in assortment modules. The replacement can apply across multiple assortment module versions of the affected assortment module.\r\n* You can adapt the assignment periods of products for assortment modules. The adaption can apply across multiple assortment module versions of the affected assortment module.\r\n* You can manage multiple assignment periods of an assortment user for an assortment module.\r\n* You can adapt the assignment periods of assortment users for assortment modules."
+  },
+  "externalDocs": {
+    "description": "Business Documentation",
+    "url": "https://help.sap.com/http.svc/ahp2/SAP_S4HANA_CLOUD_PE/2025.001/EN/52/2f9ae567e3464aabc0a273d8285302/frameset.htm"
+  },
+  "x-sap-api-type": "ODATAV4",
+  "x-sap-shortText": "Manage assortment modules using this synchronous service",
+  "x-sap-software-min-version": "2025",
+  "x-sap-ext-overview": [
+    {
+      "name": "Authentication Methods",
+      "values": [
+        {
+          "text": "x509",
+          "format": "plain"
+        }
+      ]
+    },
+    {
+      "name": "Service Group Name",
+      "values": [
+        {
+          "text": "API_RFM_ASSORTMENT_MODULE",
+          "format": "plain"
+        }
+      ]
+    },
+    {
+      "name": "Business Object",
+      "values": [
+        {
+          "text": "Assortment Module",
+          "format": "plain"
+        }
+      ]
+    }
+  ],
+  "servers": [
+    {
+      "url": "https://{host}:{port}/sap/opu/odata4/sap/api_rfm_assortment_module/srvd_a2x/sap/api_rfm_assortment_module/0002",
+      "variables": {
+        "host": {
+          "default": ""
+        },
+        "port": {
+          "default": ""
+        }
+      }
+    }
+  ],
+  "x-sap-extensible": {
+    "supported": "no"
+  },
+  "tags": [
+    {
+      "name": "Assortment Module Version - Text"
+    },
+    {
+      "name": "Product Exclusion from Assortment Module for Assortment User"
+    },
+    {
+      "name": "Assortment Module"
+    },
+    {
+      "name": "Assortment User Assignment to Assortment Module"
+    },
+    {
+      "name": "Assortment Module Version"
+    },
+    {
+      "name": "Product Assignment to Assortment Module"
+    },
+    {
+      "name": "Product Assignment to Assortment Module Version"
+    }
+  ],
+  "paths": {
+    "/AssortmentModuleVersionText": {
+      "get": {
+        "summary": "Get entities from AssortmentModuleVersionText",
+        "tags": [
+          "Assortment Module Version - Text"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/top"
+          },
+          {
+            "$ref": "#/components/parameters/skip"
+          },
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/count"
+          },
+          {
+            "name": "$orderby",
+            "in": "query",
+            "description": "Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "AssortmentModuleVersionUUID",
+                  "AssortmentModuleVersionUUID desc",
+                  "Language",
+                  "Language desc",
+                  "SAP__Messages",
+                  "SAP__Messages desc"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "AssortmentModuleVersionUUID",
+                  "Language",
+                  "AssortmentModuleObjectDesc",
+                  "SAP__Messages"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$expand",
+            "in": "query",
+            "description": "Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "*",
+                  "_ExplicitAssortmentModule"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entities",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Collection of AssortmentModuleVersionTextType",
+                  "type": "object",
+                  "properties": {
+                    "@odata.count": {
+                      "$ref": "#/components/schemas/count"
+                    },
+                    "value": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_rfm_assortment_module_002.v0001.AssortmentModuleVersionTextType"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      },
+      "post": {
+        "summary": "Add new entity to AssortmentModuleVersionText",
+        "tags": [
+          "Assortment Module Version - Text"
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "New entity",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_rfm_assortment_module_002.v0001.AssortmentModuleVersionTextType-create"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_rfm_assortment_module_002.v0001.AssortmentModuleVersionTextType"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/AssortmentModuleVersionText/{AssortmentModuleVersionUUID}/{Language}": {
+      "parameters": [
+        {
+          "name": "AssortmentModuleVersionUUID",
+          "in": "path",
+          "required": true,
+          "description": "Universal Unique Identifier of Assortment Module Version",
+          "schema": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef"
+          }
+        },
+        {
+          "name": "Language",
+          "in": "path",
+          "required": true,
+          "description": "Language Key",
+          "schema": {
+            "type": "string",
+            "maxLength": 2
+          }
+        }
+      ],
+      "get": {
+        "summary": "Get entity from AssortmentModuleVersionText by key",
+        "tags": [
+          "Assortment Module Version - Text"
+        ],
+        "parameters": [
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "AssortmentModuleVersionUUID",
+                  "Language",
+                  "AssortmentModuleObjectDesc",
+                  "SAP__Messages"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$expand",
+            "in": "query",
+            "description": "Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "*",
+                  "_ExplicitAssortmentModule"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_rfm_assortment_module_002.v0001.AssortmentModuleVersionTextType"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      },
+      "patch": {
+        "summary": "Update entity in AssortmentModuleVersionText",
+        "tags": [
+          "Assortment Module Version - Text"
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "New property values",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_rfm_assortment_module_002.v0001.AssortmentModuleVersionTextType-update"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Success"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Delete entity from AssortmentModuleVersionText",
+        "tags": [
+          "Assortment Module Version - Text"
+        ],
+        "responses": {
+          "204": {
+            "description": "Success"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/AssortmentModuleVersionText/{AssortmentModuleVersionUUID}/{Language}/_ExplicitAssortmentModule": {
+      "parameters": [
+        {
+          "name": "AssortmentModuleVersionUUID",
+          "in": "path",
+          "required": true,
+          "description": "Universal Unique Identifier of Assortment Module Version",
+          "schema": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef"
+          }
+        },
+        {
+          "name": "Language",
+          "in": "path",
+          "required": true,
+          "description": "Language Key",
+          "schema": {
+            "type": "string",
+            "maxLength": 2
+          }
+        }
+      ],
+      "get": {
+        "summary": "Get related _ExplicitAssortmentModule",
+        "tags": [
+          "Assortment Module Version - Text",
+          "Assortment Module Version"
+        ],
+        "parameters": [
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "AssortmentModuleVersionUUID",
+                  "AssortmentModuleName",
+                  "ValidityStartDate",
+                  "ValidityEndDate",
+                  "LastChangeDate",
+                  "LastChangedByUserName",
+                  "SAP__Messages"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$expand",
+            "in": "query",
+            "description": "Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "*",
+                  "_Product",
+                  "_Text"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_rfm_assortment_module_002.v0001.ExplicitAssortmentModuleVersType"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/ExplctAsstmtMdlUsrProdExclsn": {
+      "get": {
+        "summary": "Get entities from ExplctAsstmtMdlUsrProdExclsn",
+        "tags": [
+          "Product Exclusion from Assortment Module for Assortment User"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/top"
+          },
+          {
+            "$ref": "#/components/parameters/skip"
+          },
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/count"
+          },
+          {
+            "name": "$orderby",
+            "in": "query",
+            "description": "Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "AssortmentModuleUUID",
+                  "AssortmentModuleUUID desc",
+                  "Product",
+                  "Product desc",
+                  "AssortmentModuleUser",
+                  "AssortmentModuleUser desc",
+                  "LastChangeDate",
+                  "LastChangeDate desc",
+                  "SAP__Messages",
+                  "SAP__Messages desc"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "AssortmentModuleUUID",
+                  "Product",
+                  "AssortmentModuleUser",
+                  "LastChangeDate",
+                  "SAP__Messages"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entities",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Collection of ExplctAsstmtMdlUsrProdExclsn_Type",
+                  "type": "object",
+                  "properties": {
+                    "@odata.count": {
+                      "$ref": "#/components/schemas/count"
+                    },
+                    "value": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_rfm_assortment_module_002.v0001.ExplctAsstmtMdlUsrProdExclsn_Type"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      },
+      "post": {
+        "summary": "Add new entity to ExplctAsstmtMdlUsrProdExclsn",
+        "tags": [
+          "Product Exclusion from Assortment Module for Assortment User"
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "New entity",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_rfm_assortment_module_002.v0001.ExplctAsstmtMdlUsrProdExclsn_Type-create"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_rfm_assortment_module_002.v0001.ExplctAsstmtMdlUsrProdExclsn_Type"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/ExplctAsstmtMdlUsrProdExclsn/{AssortmentModuleUUID}/{Product}/{AssortmentModuleUser}": {
+      "parameters": [
+        {
+          "name": "AssortmentModuleUUID",
+          "in": "path",
+          "required": true,
+          "description": "Universal Unique Identifier of Assortment",
+          "schema": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef"
+          }
+        },
+        {
+          "name": "Product",
+          "in": "path",
+          "required": true,
+          "description": "Material Number",
+          "schema": {
+            "type": "string",
+            "maxLength": 40
+          }
+        },
+        {
+          "name": "AssortmentModuleUser",
+          "in": "path",
+          "required": true,
+          "description": "Customer Number of Plant",
+          "schema": {
+            "type": "string",
+            "maxLength": 10
+          }
+        }
+      ],
+      "get": {
+        "summary": "Get entity from ExplctAsstmtMdlUsrProdExclsn by key",
+        "tags": [
+          "Product Exclusion from Assortment Module for Assortment User"
+        ],
+        "parameters": [
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "AssortmentModuleUUID",
+                  "Product",
+                  "AssortmentModuleUser",
+                  "LastChangeDate",
+                  "SAP__Messages"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_rfm_assortment_module_002.v0001.ExplctAsstmtMdlUsrProdExclsn_Type"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Delete entity from ExplctAsstmtMdlUsrProdExclsn",
+        "tags": [
+          "Product Exclusion from Assortment Module for Assortment User"
+        ],
+        "responses": {
+          "204": {
+            "description": "Success"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/ExplicitAssortmentModule": {
+      "get": {
+        "summary": "Get entities from ExplicitAssortmentModule",
+        "tags": [
+          "Assortment Module"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/top"
+          },
+          {
+            "$ref": "#/components/parameters/skip"
+          },
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/count"
+          },
+          {
+            "name": "$orderby",
+            "in": "query",
+            "description": "Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "AssortmentModuleUUID",
+                  "AssortmentModuleUUID desc",
+                  "AssortmentModuleName",
+                  "AssortmentModuleName desc",
+                  "LastChangeDate",
+                  "LastChangeDate desc",
+                  "SAP__Messages",
+                  "SAP__Messages desc"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "AssortmentModuleUUID",
+                  "AssortmentModuleName",
+                  "LastChangeDate",
+                  "SAP__Messages"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$expand",
+            "in": "query",
+            "description": "Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "*",
+                  "_AssortmentUser",
+                  "_Exclusion",
+                  "_Product",
+                  "_Version"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entities",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Collection of ExplicitAssortmentModuleType",
+                  "type": "object",
+                  "properties": {
+                    "@odata.count": {
+                      "$ref": "#/components/schemas/count"
+                    },
+                    "value": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_rfm_assortment_module_002.v0001.ExplicitAssortmentModuleType"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      },
+      "post": {
+        "summary": "Add new entity to ExplicitAssortmentModule",
+        "tags": [
+          "Assortment Module"
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "New entity",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_rfm_assortment_module_002.v0001.ExplicitAssortmentModuleType-create"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_rfm_assortment_module_002.v0001.ExplicitAssortmentModuleType"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/ExplicitAssortmentModule/{AssortmentModuleUUID}": {
+      "parameters": [
+        {
+          "name": "AssortmentModuleUUID",
+          "in": "path",
+          "required": true,
+          "description": "Universal Unique Identifier of Assortment",
+          "schema": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef"
+          }
+        }
+      ],
+      "get": {
+        "summary": "Get entity from ExplicitAssortmentModule by key",
+        "tags": [
+          "Assortment Module"
+        ],
+        "parameters": [
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "AssortmentModuleUUID",
+                  "AssortmentModuleName",
+                  "LastChangeDate",
+                  "SAP__Messages"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$expand",
+            "in": "query",
+            "description": "Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "*",
+                  "_AssortmentUser",
+                  "_Exclusion",
+                  "_Product",
+                  "_Version"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_rfm_assortment_module_002.v0001.ExplicitAssortmentModuleType"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Delete entity from ExplicitAssortmentModule",
+        "tags": [
+          "Assortment Module"
+        ],
+        "responses": {
+          "204": {
+            "description": "Success"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/ExplicitAssortmentModule/{AssortmentModuleUUID}/_AssortmentUser": {
+      "parameters": [
+        {
+          "name": "AssortmentModuleUUID",
+          "in": "path",
+          "required": true,
+          "description": "Universal Unique Identifier of Assortment",
+          "schema": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef"
+          }
+        }
+      ],
+      "get": {
+        "summary": "Get entities from related _AssortmentUser",
+        "tags": [
+          "Assortment Module",
+          "Assortment User Assignment to Assortment Module"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/top"
+          },
+          {
+            "$ref": "#/components/parameters/skip"
+          },
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/count"
+          },
+          {
+            "name": "$orderby",
+            "in": "query",
+            "description": "Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "AssortmentModuleUUID",
+                  "AssortmentModuleUUID desc",
+                  "AssortmentModuleUser",
+                  "AssortmentModuleUser desc",
+                  "ValidityStartDate",
+                  "ValidityStartDate desc",
+                  "ValidityEndDate",
+                  "ValidityEndDate desc",
+                  "LastChangeDate",
+                  "LastChangeDate desc",
+                  "LastChangedByUserName",
+                  "LastChangedByUserName desc",
+                  "SAP__Messages",
+                  "SAP__Messages desc"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "AssortmentModuleUUID",
+                  "AssortmentModuleUser",
+                  "ValidityStartDate",
+                  "ValidityEndDate",
+                  "LastChangeDate",
+                  "LastChangedByUserName",
+                  "SAP__Messages"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entities",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Collection of ExplicitAssortmentModuleUserType",
+                  "type": "object",
+                  "properties": {
+                    "@odata.count": {
+                      "$ref": "#/components/schemas/count"
+                    },
+                    "value": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_rfm_assortment_module_002.v0001.ExplicitAssortmentModuleUserType"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      },
+      "post": {
+        "summary": "Add new entity to related _AssortmentUser",
+        "tags": [
+          "Assortment Module",
+          "Assortment User Assignment to Assortment Module"
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "New entity",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_rfm_assortment_module_002.v0001.ExplicitAssortmentModuleUserType-create"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_rfm_assortment_module_002.v0001.ExplicitAssortmentModuleUserType"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/ExplicitAssortmentModule/{AssortmentModuleUUID}/_Exclusion": {
+      "parameters": [
+        {
+          "name": "AssortmentModuleUUID",
+          "in": "path",
+          "required": true,
+          "description": "Universal Unique Identifier of Assortment",
+          "schema": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef"
+          }
+        }
+      ],
+      "get": {
+        "summary": "Get entities from related _Exclusion",
+        "tags": [
+          "Assortment Module",
+          "Product Exclusion from Assortment Module for Assortment User"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/top"
+          },
+          {
+            "$ref": "#/components/parameters/skip"
+          },
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/count"
+          },
+          {
+            "name": "$orderby",
+            "in": "query",
+            "description": "Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "AssortmentModuleUUID",
+                  "AssortmentModuleUUID desc",
+                  "Product",
+                  "Product desc",
+                  "AssortmentModuleUser",
+                  "AssortmentModuleUser desc",
+                  "LastChangeDate",
+                  "LastChangeDate desc",
+                  "SAP__Messages",
+                  "SAP__Messages desc"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "AssortmentModuleUUID",
+                  "Product",
+                  "AssortmentModuleUser",
+                  "LastChangeDate",
+                  "SAP__Messages"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entities",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Collection of ExplctAsstmtMdlUsrProdExclsn_Type",
+                  "type": "object",
+                  "properties": {
+                    "@odata.count": {
+                      "$ref": "#/components/schemas/count"
+                    },
+                    "value": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_rfm_assortment_module_002.v0001.ExplctAsstmtMdlUsrProdExclsn_Type"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      },
+      "post": {
+        "summary": "Add new entity to related _Exclusion",
+        "tags": [
+          "Assortment Module",
+          "Product Exclusion from Assortment Module for Assortment User"
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "New entity",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_rfm_assortment_module_002.v0001.ExplctAsstmtMdlUsrProdExclsn_Type-create"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_rfm_assortment_module_002.v0001.ExplctAsstmtMdlUsrProdExclsn_Type"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/ExplicitAssortmentModule/{AssortmentModuleUUID}/_Product": {
+      "parameters": [
+        {
+          "name": "AssortmentModuleUUID",
+          "in": "path",
+          "required": true,
+          "description": "Universal Unique Identifier of Assortment",
+          "schema": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef"
+          }
+        }
+      ],
+      "get": {
+        "summary": "Get entities from related _Product",
+        "tags": [
+          "Assortment Module",
+          "Product Assignment to Assortment Module"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/top"
+          },
+          {
+            "$ref": "#/components/parameters/skip"
+          },
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/count"
+          },
+          {
+            "name": "$orderby",
+            "in": "query",
+            "description": "Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "AssortmentModuleUUID",
+                  "AssortmentModuleUUID desc",
+                  "Product",
+                  "Product desc",
+                  "AssortmentModuleName",
+                  "AssortmentModuleName desc",
+                  "ProductIsMandatoryInAssortment",
+                  "ProductIsMandatoryInAssortment desc",
+                  "ValidityStartDate",
+                  "ValidityStartDate desc",
+                  "ValidityEndDate",
+                  "ValidityEndDate desc",
+                  "LastChangeDate",
+                  "LastChangeDate desc",
+                  "SAP__Messages",
+                  "SAP__Messages desc"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "AssortmentModuleUUID",
+                  "Product",
+                  "AssortmentModuleName",
+                  "ProductIsMandatoryInAssortment",
+                  "ValidityStartDate",
+                  "ValidityEndDate",
+                  "LastChangeDate",
+                  "SAP__Messages"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$expand",
+            "in": "query",
+            "description": "Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "*",
+                  "_ProdToExplctMdlVers"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entities",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Collection of ProductToExplicitAssortmentMdlType",
+                  "type": "object",
+                  "properties": {
+                    "@odata.count": {
+                      "$ref": "#/components/schemas/count"
+                    },
+                    "value": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_rfm_assortment_module_002.v0001.ProductToExplicitAssortmentMdlType"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/ExplicitAssortmentModule/{AssortmentModuleUUID}/_Version": {
+      "parameters": [
+        {
+          "name": "AssortmentModuleUUID",
+          "in": "path",
+          "required": true,
+          "description": "Universal Unique Identifier of Assortment",
+          "schema": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef"
+          }
+        }
+      ],
+      "get": {
+        "summary": "Get entities from related _Version",
+        "tags": [
+          "Assortment Module",
+          "Assortment Module Version"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/top"
+          },
+          {
+            "$ref": "#/components/parameters/skip"
+          },
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/count"
+          },
+          {
+            "name": "$orderby",
+            "in": "query",
+            "description": "Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "AssortmentModuleVersionUUID",
+                  "AssortmentModuleVersionUUID desc",
+                  "AssortmentModuleName",
+                  "AssortmentModuleName desc",
+                  "ValidityStartDate",
+                  "ValidityStartDate desc",
+                  "ValidityEndDate",
+                  "ValidityEndDate desc",
+                  "LastChangeDate",
+                  "LastChangeDate desc",
+                  "LastChangedByUserName",
+                  "LastChangedByUserName desc",
+                  "SAP__Messages",
+                  "SAP__Messages desc"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "AssortmentModuleVersionUUID",
+                  "AssortmentModuleName",
+                  "ValidityStartDate",
+                  "ValidityEndDate",
+                  "LastChangeDate",
+                  "LastChangedByUserName",
+                  "SAP__Messages"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$expand",
+            "in": "query",
+            "description": "Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "*",
+                  "_Product",
+                  "_Text"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entities",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Collection of ExplicitAssortmentModuleVersType",
+                  "type": "object",
+                  "properties": {
+                    "@odata.count": {
+                      "$ref": "#/components/schemas/count"
+                    },
+                    "value": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_rfm_assortment_module_002.v0001.ExplicitAssortmentModuleVersType"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      },
+      "post": {
+        "summary": "Add new entity to related _Version",
+        "tags": [
+          "Assortment Module",
+          "Assortment Module Version"
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "New entity",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_rfm_assortment_module_002.v0001.ExplicitAssortmentModuleVersType-create"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_rfm_assortment_module_002.v0001.ExplicitAssortmentModuleVersType"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/ExplicitAssortmentModuleUser": {
+      "get": {
+        "summary": "Get entities from ExplicitAssortmentModuleUser",
+        "tags": [
+          "Assortment User Assignment to Assortment Module"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/top"
+          },
+          {
+            "$ref": "#/components/parameters/skip"
+          },
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/count"
+          },
+          {
+            "name": "$orderby",
+            "in": "query",
+            "description": "Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "AssortmentModuleUUID",
+                  "AssortmentModuleUUID desc",
+                  "AssortmentModuleUser",
+                  "AssortmentModuleUser desc",
+                  "ValidityStartDate",
+                  "ValidityStartDate desc",
+                  "ValidityEndDate",
+                  "ValidityEndDate desc",
+                  "LastChangeDate",
+                  "LastChangeDate desc",
+                  "LastChangedByUserName",
+                  "LastChangedByUserName desc",
+                  "SAP__Messages",
+                  "SAP__Messages desc"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "AssortmentModuleUUID",
+                  "AssortmentModuleUser",
+                  "ValidityStartDate",
+                  "ValidityEndDate",
+                  "LastChangeDate",
+                  "LastChangedByUserName",
+                  "SAP__Messages"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entities",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Collection of ExplicitAssortmentModuleUserType",
+                  "type": "object",
+                  "properties": {
+                    "@odata.count": {
+                      "$ref": "#/components/schemas/count"
+                    },
+                    "value": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_rfm_assortment_module_002.v0001.ExplicitAssortmentModuleUserType"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      },
+      "post": {
+        "summary": "Add new entity to ExplicitAssortmentModuleUser",
+        "tags": [
+          "Assortment User Assignment to Assortment Module"
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "New entity",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_rfm_assortment_module_002.v0001.ExplicitAssortmentModuleUserType-create"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_rfm_assortment_module_002.v0001.ExplicitAssortmentModuleUserType"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/ExplicitAssortmentModuleUser/{AssortmentModuleUUID}/{AssortmentModuleUser}/{ValidityStartDate}": {
+      "parameters": [
+        {
+          "name": "AssortmentModuleUUID",
+          "in": "path",
+          "required": true,
+          "description": "Universal Unique Identifier of Assortment",
+          "schema": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef"
+          }
+        },
+        {
+          "name": "AssortmentModuleUser",
+          "in": "path",
+          "required": true,
+          "description": "Assortment User",
+          "schema": {
+            "type": "string",
+            "maxLength": 10
+          }
+        },
+        {
+          "name": "ValidityStartDate",
+          "in": "path",
+          "required": true,
+          "description": "Valid From",
+          "schema": {
+            "type": "string",
+            "format": "date",
+            "example": "2017-04-13"
+          }
+        }
+      ],
+      "get": {
+        "summary": "Get entity from ExplicitAssortmentModuleUser by key",
+        "tags": [
+          "Assortment User Assignment to Assortment Module"
+        ],
+        "parameters": [
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "AssortmentModuleUUID",
+                  "AssortmentModuleUser",
+                  "ValidityStartDate",
+                  "ValidityEndDate",
+                  "LastChangeDate",
+                  "LastChangedByUserName",
+                  "SAP__Messages"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_rfm_assortment_module_002.v0001.ExplicitAssortmentModuleUserType"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Delete entity from ExplicitAssortmentModuleUser",
+        "tags": [
+          "Assortment User Assignment to Assortment Module"
+        ],
+        "responses": {
+          "204": {
+            "description": "Success"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/ExplicitAssortmentModuleUser/{AssortmentModuleUUID}/{AssortmentModuleUser}/{ValidityStartDate}/SAP__self.UpdateValidity": {
+      "post": {
+        "summary": "Invoke action UpdateValidity",
+        "tags": [
+          "Assortment User Assignment to Assortment Module"
+        ],
+        "parameters": [
+          {
+            "name": "AssortmentModuleUUID",
+            "in": "path",
+            "required": true,
+            "description": "Universal Unique Identifier of Assortment",
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "example": "01234567-89ab-cdef-0123-456789abcdef"
+            }
+          },
+          {
+            "name": "AssortmentModuleUser",
+            "in": "path",
+            "required": true,
+            "description": "Assortment User",
+            "schema": {
+              "type": "string",
+              "maxLength": 10
+            }
+          },
+          {
+            "name": "ValidityStartDate",
+            "in": "path",
+            "required": true,
+            "description": "Valid From",
+            "schema": {
+              "type": "string",
+              "format": "date",
+              "example": "2017-04-13"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "Action parameters",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "NewValidityStartDate": {
+                    "type": "string",
+                    "nullable": true,
+                    "format": "date",
+                    "example": "2017-04-13"
+                  },
+                  "NewValidityEndDate": {
+                    "type": "string",
+                    "nullable": true,
+                    "format": "date",
+                    "example": "2017-04-13"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Success"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/ExplicitAssortmentModuleVers": {
+      "get": {
+        "summary": "Get entities from ExplicitAssortmentModuleVers",
+        "tags": [
+          "Assortment Module Version"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/top"
+          },
+          {
+            "$ref": "#/components/parameters/skip"
+          },
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/count"
+          },
+          {
+            "name": "$orderby",
+            "in": "query",
+            "description": "Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "AssortmentModuleVersionUUID",
+                  "AssortmentModuleVersionUUID desc",
+                  "AssortmentModuleName",
+                  "AssortmentModuleName desc",
+                  "ValidityStartDate",
+                  "ValidityStartDate desc",
+                  "ValidityEndDate",
+                  "ValidityEndDate desc",
+                  "LastChangeDate",
+                  "LastChangeDate desc",
+                  "LastChangedByUserName",
+                  "LastChangedByUserName desc",
+                  "SAP__Messages",
+                  "SAP__Messages desc"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "AssortmentModuleVersionUUID",
+                  "AssortmentModuleName",
+                  "ValidityStartDate",
+                  "ValidityEndDate",
+                  "LastChangeDate",
+                  "LastChangedByUserName",
+                  "SAP__Messages"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$expand",
+            "in": "query",
+            "description": "Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "*",
+                  "_Product",
+                  "_Text"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entities",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Collection of ExplicitAssortmentModuleVersType",
+                  "type": "object",
+                  "properties": {
+                    "@odata.count": {
+                      "$ref": "#/components/schemas/count"
+                    },
+                    "value": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_rfm_assortment_module_002.v0001.ExplicitAssortmentModuleVersType"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      },
+      "post": {
+        "summary": "Add new entity to ExplicitAssortmentModuleVers",
+        "tags": [
+          "Assortment Module Version"
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "New entity",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_rfm_assortment_module_002.v0001.ExplicitAssortmentModuleVersType-create"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_rfm_assortment_module_002.v0001.ExplicitAssortmentModuleVersType"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/ExplicitAssortmentModuleVers/{AssortmentModuleVersionUUID}": {
+      "parameters": [
+        {
+          "name": "AssortmentModuleVersionUUID",
+          "in": "path",
+          "required": true,
+          "description": "Universal Unique Identifier of Assortment Module Version",
+          "schema": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef"
+          }
+        }
+      ],
+      "get": {
+        "summary": "Get entity from ExplicitAssortmentModuleVers by key",
+        "tags": [
+          "Assortment Module Version"
+        ],
+        "parameters": [
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "AssortmentModuleVersionUUID",
+                  "AssortmentModuleName",
+                  "ValidityStartDate",
+                  "ValidityEndDate",
+                  "LastChangeDate",
+                  "LastChangedByUserName",
+                  "SAP__Messages"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$expand",
+            "in": "query",
+            "description": "Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "*",
+                  "_Product",
+                  "_Text"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_rfm_assortment_module_002.v0001.ExplicitAssortmentModuleVersType"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      },
+      "patch": {
+        "summary": "Update entity in ExplicitAssortmentModuleVers",
+        "tags": [
+          "Assortment Module Version"
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "New property values",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_rfm_assortment_module_002.v0001.ExplicitAssortmentModuleVersType-update"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Success"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Delete entity from ExplicitAssortmentModuleVers",
+        "tags": [
+          "Assortment Module Version"
+        ],
+        "responses": {
+          "204": {
+            "description": "Success"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/ExplicitAssortmentModuleVers/{AssortmentModuleVersionUUID}/_Product": {
+      "parameters": [
+        {
+          "name": "AssortmentModuleVersionUUID",
+          "in": "path",
+          "required": true,
+          "description": "Universal Unique Identifier of Assortment Module Version",
+          "schema": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef"
+          }
+        }
+      ],
+      "get": {
+        "summary": "Get entities from related _Product",
+        "tags": [
+          "Assortment Module Version",
+          "Product Assignment to Assortment Module Version"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/top"
+          },
+          {
+            "$ref": "#/components/parameters/skip"
+          },
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/count"
+          },
+          {
+            "name": "$orderby",
+            "in": "query",
+            "description": "Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "AssortmentModuleUUID",
+                  "AssortmentModuleUUID desc",
+                  "Product",
+                  "Product desc",
+                  "ValidityStartDate",
+                  "ValidityStartDate desc",
+                  "ValidityEndDate",
+                  "ValidityEndDate desc",
+                  "ProductIsMandatoryInAssortment",
+                  "ProductIsMandatoryInAssortment desc",
+                  "LastChangeDate",
+                  "LastChangeDate desc",
+                  "LastChangedByUserName",
+                  "LastChangedByUserName desc",
+                  "AssortmentModuleObjectUUID",
+                  "AssortmentModuleObjectUUID desc",
+                  "AssortmentModuleName",
+                  "AssortmentModuleName desc",
+                  "SAP__Messages",
+                  "SAP__Messages desc"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "AssortmentModuleUUID",
+                  "Product",
+                  "ValidityStartDate",
+                  "ValidityEndDate",
+                  "ProductIsMandatoryInAssortment",
+                  "LastChangeDate",
+                  "LastChangedByUserName",
+                  "AssortmentModuleObjectUUID",
+                  "AssortmentModuleName",
+                  "SAP__Messages"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$expand",
+            "in": "query",
+            "description": "Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "*",
+                  "_ExplicitAssortmentModuleVers",
+                  "_ProdToExplicitAsstmtMdl"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entities",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Collection of ProductToExplicitAsstmtMdlVersType",
+                  "type": "object",
+                  "properties": {
+                    "@odata.count": {
+                      "$ref": "#/components/schemas/count"
+                    },
+                    "value": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_rfm_assortment_module_002.v0001.ProductToExplicitAsstmtMdlVersType"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      },
+      "post": {
+        "summary": "Add new entity to related _Product",
+        "tags": [
+          "Assortment Module Version",
+          "Product Assignment to Assortment Module Version"
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "New entity",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_rfm_assortment_module_002.v0001.ProductToExplicitAsstmtMdlVersType-create"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_rfm_assortment_module_002.v0001.ProductToExplicitAsstmtMdlVersType"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/ExplicitAssortmentModuleVers/{AssortmentModuleVersionUUID}/_Text": {
+      "parameters": [
+        {
+          "name": "AssortmentModuleVersionUUID",
+          "in": "path",
+          "required": true,
+          "description": "Universal Unique Identifier of Assortment Module Version",
+          "schema": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef"
+          }
+        }
+      ],
+      "get": {
+        "summary": "Get entities from related _Text",
+        "tags": [
+          "Assortment Module Version",
+          "Assortment Module Version - Text"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/top"
+          },
+          {
+            "$ref": "#/components/parameters/skip"
+          },
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/count"
+          },
+          {
+            "name": "$orderby",
+            "in": "query",
+            "description": "Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "AssortmentModuleVersionUUID",
+                  "AssortmentModuleVersionUUID desc",
+                  "Language",
+                  "Language desc",
+                  "SAP__Messages",
+                  "SAP__Messages desc"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "AssortmentModuleVersionUUID",
+                  "Language",
+                  "AssortmentModuleObjectDesc",
+                  "SAP__Messages"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$expand",
+            "in": "query",
+            "description": "Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "*",
+                  "_ExplicitAssortmentModule"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entities",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Collection of AssortmentModuleVersionTextType",
+                  "type": "object",
+                  "properties": {
+                    "@odata.count": {
+                      "$ref": "#/components/schemas/count"
+                    },
+                    "value": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_rfm_assortment_module_002.v0001.AssortmentModuleVersionTextType"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      },
+      "post": {
+        "summary": "Add new entity to related _Text",
+        "tags": [
+          "Assortment Module Version",
+          "Assortment Module Version - Text"
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "New entity",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_rfm_assortment_module_002.v0001.AssortmentModuleVersionTextType-create"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_rfm_assortment_module_002.v0001.AssortmentModuleVersionTextType"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/ProductToExplicitAssortmentMdl": {
+      "get": {
+        "summary": "Get entities from ProductToExplicitAssortmentMdl",
+        "tags": [
+          "Product Assignment to Assortment Module"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/top"
+          },
+          {
+            "$ref": "#/components/parameters/skip"
+          },
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/count"
+          },
+          {
+            "name": "$orderby",
+            "in": "query",
+            "description": "Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "AssortmentModuleUUID",
+                  "AssortmentModuleUUID desc",
+                  "Product",
+                  "Product desc",
+                  "AssortmentModuleName",
+                  "AssortmentModuleName desc",
+                  "ProductIsMandatoryInAssortment",
+                  "ProductIsMandatoryInAssortment desc",
+                  "ValidityStartDate",
+                  "ValidityStartDate desc",
+                  "ValidityEndDate",
+                  "ValidityEndDate desc",
+                  "LastChangeDate",
+                  "LastChangeDate desc",
+                  "SAP__Messages",
+                  "SAP__Messages desc"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "AssortmentModuleUUID",
+                  "Product",
+                  "AssortmentModuleName",
+                  "ProductIsMandatoryInAssortment",
+                  "ValidityStartDate",
+                  "ValidityEndDate",
+                  "LastChangeDate",
+                  "SAP__Messages"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$expand",
+            "in": "query",
+            "description": "Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "*",
+                  "_ProdToExplctMdlVers"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entities",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Collection of ProductToExplicitAssortmentMdlType",
+                  "type": "object",
+                  "properties": {
+                    "@odata.count": {
+                      "$ref": "#/components/schemas/count"
+                    },
+                    "value": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_rfm_assortment_module_002.v0001.ProductToExplicitAssortmentMdlType"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/ProductToExplicitAssortmentMdl/{AssortmentModuleUUID}/{Product}/{AssortmentModuleName}": {
+      "parameters": [
+        {
+          "name": "AssortmentModuleUUID",
+          "in": "path",
+          "required": true,
+          "description": "Universal Unique Identifier of Assortment",
+          "schema": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef"
+          }
+        },
+        {
+          "name": "Product",
+          "in": "path",
+          "required": true,
+          "description": "Material Number",
+          "schema": {
+            "type": "string",
+            "maxLength": 40
+          }
+        },
+        {
+          "name": "AssortmentModuleName",
+          "in": "path",
+          "required": true,
+          "description": "Assortment Module",
+          "schema": {
+            "type": "string",
+            "maxLength": 100
+          }
+        }
+      ],
+      "get": {
+        "summary": "Get entity from ProductToExplicitAssortmentMdl by key",
+        "tags": [
+          "Product Assignment to Assortment Module"
+        ],
+        "parameters": [
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "AssortmentModuleUUID",
+                  "Product",
+                  "AssortmentModuleName",
+                  "ProductIsMandatoryInAssortment",
+                  "ValidityStartDate",
+                  "ValidityEndDate",
+                  "LastChangeDate",
+                  "SAP__Messages"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$expand",
+            "in": "query",
+            "description": "Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "*",
+                  "_ProdToExplctMdlVers"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_rfm_assortment_module_002.v0001.ProductToExplicitAssortmentMdlType"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/ProductToExplicitAssortmentMdl/{AssortmentModuleUUID}/{Product}/{AssortmentModuleName}/SAP__self.ReplaceProduct": {
+      "post": {
+        "summary": "Invoke action ReplaceProduct",
+        "tags": [
+          "Product Assignment to Assortment Module"
+        ],
+        "parameters": [
+          {
+            "name": "AssortmentModuleUUID",
+            "in": "path",
+            "required": true,
+            "description": "Universal Unique Identifier of Assortment",
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "example": "01234567-89ab-cdef-0123-456789abcdef"
+            }
+          },
+          {
+            "name": "Product",
+            "in": "path",
+            "required": true,
+            "description": "Material Number",
+            "schema": {
+              "type": "string",
+              "maxLength": 40
+            }
+          },
+          {
+            "name": "AssortmentModuleName",
+            "in": "path",
+            "required": true,
+            "description": "Assortment Module",
+            "schema": {
+              "type": "string",
+              "maxLength": 100
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "Action parameters",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "SubstituteProduct": {
+                    "type": "string",
+                    "maxLength": 40
+                  },
+                  "ValidFrom": {
+                    "type": "string",
+                    "nullable": true,
+                    "format": "date",
+                    "example": "2017-04-13"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "nullable": true,
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_rfm_assortment_module_002.v0001.ProductToExplicitAssortmentMdlType"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/ProductToExplicitAssortmentMdl/{AssortmentModuleUUID}/{Product}/{AssortmentModuleName}/SAP__self.UpdateValidity": {
+      "post": {
+        "summary": "Invoke action UpdateValidity",
+        "tags": [
+          "Product Assignment to Assortment Module"
+        ],
+        "parameters": [
+          {
+            "name": "AssortmentModuleUUID",
+            "in": "path",
+            "required": true,
+            "description": "Universal Unique Identifier of Assortment",
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "example": "01234567-89ab-cdef-0123-456789abcdef"
+            }
+          },
+          {
+            "name": "Product",
+            "in": "path",
+            "required": true,
+            "description": "Material Number",
+            "schema": {
+              "type": "string",
+              "maxLength": 40
+            }
+          },
+          {
+            "name": "AssortmentModuleName",
+            "in": "path",
+            "required": true,
+            "description": "Assortment Module",
+            "schema": {
+              "type": "string",
+              "maxLength": 100
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "Action parameters",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "ValidFrom": {
+                    "type": "string",
+                    "nullable": true,
+                    "format": "date",
+                    "example": "2017-04-13"
+                  },
+                  "ValidTo": {
+                    "type": "string",
+                    "nullable": true,
+                    "format": "date",
+                    "example": "2017-04-13"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "nullable": true,
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_rfm_assortment_module_002.v0001.ProductToExplicitAssortmentMdlType"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/ProductToExplicitAssortmentMdl/{AssortmentModuleUUID}/{Product}/{AssortmentModuleName}/_ProdToExplctMdlVers": {
+      "parameters": [
+        {
+          "name": "AssortmentModuleUUID",
+          "in": "path",
+          "required": true,
+          "description": "Universal Unique Identifier of Assortment",
+          "schema": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef"
+          }
+        },
+        {
+          "name": "Product",
+          "in": "path",
+          "required": true,
+          "description": "Material Number",
+          "schema": {
+            "type": "string",
+            "maxLength": 40
+          }
+        },
+        {
+          "name": "AssortmentModuleName",
+          "in": "path",
+          "required": true,
+          "description": "Assortment Module",
+          "schema": {
+            "type": "string",
+            "maxLength": 100
+          }
+        }
+      ],
+      "get": {
+        "summary": "Get entities from related _ProdToExplctMdlVers",
+        "tags": [
+          "Product Assignment to Assortment Module",
+          "Product Assignment to Assortment Module Version"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/top"
+          },
+          {
+            "$ref": "#/components/parameters/skip"
+          },
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/count"
+          },
+          {
+            "name": "$orderby",
+            "in": "query",
+            "description": "Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "AssortmentModuleUUID",
+                  "AssortmentModuleUUID desc",
+                  "Product",
+                  "Product desc",
+                  "ValidityStartDate",
+                  "ValidityStartDate desc",
+                  "ValidityEndDate",
+                  "ValidityEndDate desc",
+                  "ProductIsMandatoryInAssortment",
+                  "ProductIsMandatoryInAssortment desc",
+                  "LastChangeDate",
+                  "LastChangeDate desc",
+                  "LastChangedByUserName",
+                  "LastChangedByUserName desc",
+                  "AssortmentModuleObjectUUID",
+                  "AssortmentModuleObjectUUID desc",
+                  "AssortmentModuleName",
+                  "AssortmentModuleName desc",
+                  "SAP__Messages",
+                  "SAP__Messages desc"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "AssortmentModuleUUID",
+                  "Product",
+                  "ValidityStartDate",
+                  "ValidityEndDate",
+                  "ProductIsMandatoryInAssortment",
+                  "LastChangeDate",
+                  "LastChangedByUserName",
+                  "AssortmentModuleObjectUUID",
+                  "AssortmentModuleName",
+                  "SAP__Messages"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$expand",
+            "in": "query",
+            "description": "Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "*",
+                  "_ExplicitAssortmentModuleVers",
+                  "_ProdToExplicitAsstmtMdl"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entities",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Collection of ProductToExplicitAsstmtMdlVersType",
+                  "type": "object",
+                  "properties": {
+                    "@odata.count": {
+                      "$ref": "#/components/schemas/count"
+                    },
+                    "value": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_rfm_assortment_module_002.v0001.ProductToExplicitAsstmtMdlVersType"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      },
+      "post": {
+        "summary": "Add new entity to related _ProdToExplctMdlVers",
+        "tags": [
+          "Product Assignment to Assortment Module",
+          "Product Assignment to Assortment Module Version"
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "New entity",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_rfm_assortment_module_002.v0001.ProductToExplicitAsstmtMdlVersType-create"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_rfm_assortment_module_002.v0001.ProductToExplicitAsstmtMdlVersType"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/ProductToExplicitAsstmtMdlVers": {
+      "get": {
+        "summary": "Get entities from ProductToExplicitAsstmtMdlVers",
+        "tags": [
+          "Product Assignment to Assortment Module Version"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/top"
+          },
+          {
+            "$ref": "#/components/parameters/skip"
+          },
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/count"
+          },
+          {
+            "name": "$orderby",
+            "in": "query",
+            "description": "Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "AssortmentModuleUUID",
+                  "AssortmentModuleUUID desc",
+                  "Product",
+                  "Product desc",
+                  "ValidityStartDate",
+                  "ValidityStartDate desc",
+                  "ValidityEndDate",
+                  "ValidityEndDate desc",
+                  "ProductIsMandatoryInAssortment",
+                  "ProductIsMandatoryInAssortment desc",
+                  "LastChangeDate",
+                  "LastChangeDate desc",
+                  "LastChangedByUserName",
+                  "LastChangedByUserName desc",
+                  "AssortmentModuleObjectUUID",
+                  "AssortmentModuleObjectUUID desc",
+                  "AssortmentModuleName",
+                  "AssortmentModuleName desc",
+                  "SAP__Messages",
+                  "SAP__Messages desc"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "AssortmentModuleUUID",
+                  "Product",
+                  "ValidityStartDate",
+                  "ValidityEndDate",
+                  "ProductIsMandatoryInAssortment",
+                  "LastChangeDate",
+                  "LastChangedByUserName",
+                  "AssortmentModuleObjectUUID",
+                  "AssortmentModuleName",
+                  "SAP__Messages"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$expand",
+            "in": "query",
+            "description": "Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "*",
+                  "_ExplicitAssortmentModuleVers",
+                  "_ProdToExplicitAsstmtMdl"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entities",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Collection of ProductToExplicitAsstmtMdlVersType",
+                  "type": "object",
+                  "properties": {
+                    "@odata.count": {
+                      "$ref": "#/components/schemas/count"
+                    },
+                    "value": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_rfm_assortment_module_002.v0001.ProductToExplicitAsstmtMdlVersType"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      },
+      "post": {
+        "summary": "Add new entity to ProductToExplicitAsstmtMdlVers",
+        "tags": [
+          "Product Assignment to Assortment Module Version"
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "New entity",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_rfm_assortment_module_002.v0001.ProductToExplicitAsstmtMdlVersType-create"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_rfm_assortment_module_002.v0001.ProductToExplicitAsstmtMdlVersType"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/ProductToExplicitAsstmtMdlVers/{AssortmentModuleUUID}/{Product}/{ValidityStartDate}/{ValidityEndDate}": {
+      "parameters": [
+        {
+          "name": "AssortmentModuleUUID",
+          "in": "path",
+          "required": true,
+          "description": "Universal Unique Identifier of Assortment",
+          "schema": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef"
+          }
+        },
+        {
+          "name": "Product",
+          "in": "path",
+          "required": true,
+          "description": "Material Number",
+          "schema": {
+            "type": "string",
+            "maxLength": 40
+          }
+        },
+        {
+          "name": "ValidityStartDate",
+          "in": "path",
+          "required": true,
+          "description": "Product Assignment Valid From",
+          "schema": {
+            "type": "string",
+            "format": "date",
+            "example": "2017-04-13"
+          }
+        },
+        {
+          "name": "ValidityEndDate",
+          "in": "path",
+          "required": true,
+          "description": "Product Assignment Valid To",
+          "schema": {
+            "type": "string",
+            "format": "date",
+            "example": "2017-04-13"
+          }
+        }
+      ],
+      "get": {
+        "summary": "Get entity from ProductToExplicitAsstmtMdlVers by key",
+        "tags": [
+          "Product Assignment to Assortment Module Version"
+        ],
+        "parameters": [
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "AssortmentModuleUUID",
+                  "Product",
+                  "ValidityStartDate",
+                  "ValidityEndDate",
+                  "ProductIsMandatoryInAssortment",
+                  "LastChangeDate",
+                  "LastChangedByUserName",
+                  "AssortmentModuleObjectUUID",
+                  "AssortmentModuleName",
+                  "SAP__Messages"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$expand",
+            "in": "query",
+            "description": "Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "*",
+                  "_ExplicitAssortmentModuleVers",
+                  "_ProdToExplicitAsstmtMdl"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_rfm_assortment_module_002.v0001.ProductToExplicitAsstmtMdlVersType"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      },
+      "patch": {
+        "summary": "Update entity in ProductToExplicitAsstmtMdlVers",
+        "tags": [
+          "Product Assignment to Assortment Module Version"
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "New property values",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_rfm_assortment_module_002.v0001.ProductToExplicitAsstmtMdlVersType-update"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Success"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Delete entity from ProductToExplicitAsstmtMdlVers",
+        "tags": [
+          "Product Assignment to Assortment Module Version"
+        ],
+        "responses": {
+          "204": {
+            "description": "Success"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/ProductToExplicitAsstmtMdlVers/{AssortmentModuleUUID}/{Product}/{ValidityStartDate}/{ValidityEndDate}/_ExplicitAssortmentModuleVers": {
+      "parameters": [
+        {
+          "name": "AssortmentModuleUUID",
+          "in": "path",
+          "required": true,
+          "description": "Universal Unique Identifier of Assortment",
+          "schema": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef"
+          }
+        },
+        {
+          "name": "Product",
+          "in": "path",
+          "required": true,
+          "description": "Material Number",
+          "schema": {
+            "type": "string",
+            "maxLength": 40
+          }
+        },
+        {
+          "name": "ValidityStartDate",
+          "in": "path",
+          "required": true,
+          "description": "Product Assignment Valid From",
+          "schema": {
+            "type": "string",
+            "format": "date",
+            "example": "2017-04-13"
+          }
+        },
+        {
+          "name": "ValidityEndDate",
+          "in": "path",
+          "required": true,
+          "description": "Product Assignment Valid To",
+          "schema": {
+            "type": "string",
+            "format": "date",
+            "example": "2017-04-13"
+          }
+        }
+      ],
+      "get": {
+        "summary": "Get related _ExplicitAssortmentModuleVers",
+        "tags": [
+          "Product Assignment to Assortment Module Version",
+          "Assortment Module Version"
+        ],
+        "parameters": [
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "AssortmentModuleVersionUUID",
+                  "AssortmentModuleName",
+                  "ValidityStartDate",
+                  "ValidityEndDate",
+                  "LastChangeDate",
+                  "LastChangedByUserName",
+                  "SAP__Messages"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$expand",
+            "in": "query",
+            "description": "Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "*",
+                  "_Product",
+                  "_Text"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_rfm_assortment_module_002.v0001.ExplicitAssortmentModuleVersType"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/ProductToExplicitAsstmtMdlVers/{AssortmentModuleUUID}/{Product}/{ValidityStartDate}/{ValidityEndDate}/_ProdToExplicitAsstmtMdl": {
+      "parameters": [
+        {
+          "name": "AssortmentModuleUUID",
+          "in": "path",
+          "required": true,
+          "description": "Universal Unique Identifier of Assortment",
+          "schema": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef"
+          }
+        },
+        {
+          "name": "Product",
+          "in": "path",
+          "required": true,
+          "description": "Material Number",
+          "schema": {
+            "type": "string",
+            "maxLength": 40
+          }
+        },
+        {
+          "name": "ValidityStartDate",
+          "in": "path",
+          "required": true,
+          "description": "Product Assignment Valid From",
+          "schema": {
+            "type": "string",
+            "format": "date",
+            "example": "2017-04-13"
+          }
+        },
+        {
+          "name": "ValidityEndDate",
+          "in": "path",
+          "required": true,
+          "description": "Product Assignment Valid To",
+          "schema": {
+            "type": "string",
+            "format": "date",
+            "example": "2017-04-13"
+          }
+        }
+      ],
+      "get": {
+        "summary": "Get related _ProdToExplicitAsstmtMdl",
+        "tags": [
+          "Product Assignment to Assortment Module Version",
+          "Product Assignment to Assortment Module"
+        ],
+        "parameters": [
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "AssortmentModuleUUID",
+                  "Product",
+                  "AssortmentModuleName",
+                  "ProductIsMandatoryInAssortment",
+                  "ValidityStartDate",
+                  "ValidityEndDate",
+                  "LastChangeDate",
+                  "SAP__Messages"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$expand",
+            "in": "query",
+            "description": "Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "*",
+                  "_ProdToExplctMdlVers"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_rfm_assortment_module_002.v0001.ProductToExplicitAssortmentMdlType"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/$batch": {
+      "post": {
+        "summary": "Send a group of requests",
+        "description": "Group multiple requests into a single request payload, see [Batch Requests](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_BatchRequests).\n\n*Please note that \"Try it out\" is not supported for this request.*",
+        "tags": [
+          "Batch Requests"
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "Batch request",
+          "content": {
+            "multipart/mixed;boundary=request-separator": {
+              "schema": {
+                "type": "string"
+              },
+              "example": "--request-separator\nContent-Type: application/http\nContent-Transfer-Encoding: binary\n\nGET AssortmentModuleVersionText HTTP/1.1\nAccept: application/json\n\n\n--request-separator--"
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Batch response",
+            "content": {
+              "multipart/mixed": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "--response-separator\nContent-Type: application/http\n\nHTTP/1.1 200 OK\nContent-Type: application/json\n\n{...}\n--response-separator--"
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "com.sap.gateway.srvd_a2x.api_rfm_assortment_module_002.v0001.AssortmentModuleVersionTextType": {
+        "type": "object",
+        "properties": {
+          "AssortmentModuleVersionUUID": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef",
+            "title": "Version UUID",
+            "description": "Universal Unique Identifier of Assortment Module Version"
+          },
+          "Language": {
+            "type": "string",
+            "maxLength": 2,
+            "title": "Language Key"
+          },
+          "AssortmentModuleObjectDesc": {
+            "type": "string"
+          },
+          "SAP__Messages": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_rfm_assortment_module_002.v0001.SAP__Message"
+            }
+          },
+          "_ExplicitAssortmentModule": {
+            "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_rfm_assortment_module_002.v0001.ExplicitAssortmentModuleVersType"
+          }
+        },
+        "title": "Assortment Module Version - Text"
+      },
+      "com.sap.gateway.srvd_a2x.api_rfm_assortment_module_002.v0001.AssortmentModuleVersionTextType-create": {
+        "type": "object",
+        "properties": {
+          "AssortmentModuleVersionUUID": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef",
+            "title": "Version UUID",
+            "description": "Universal Unique Identifier of Assortment Module Version"
+          },
+          "Language": {
+            "type": "string",
+            "maxLength": 2,
+            "title": "Language Key"
+          },
+          "AssortmentModuleObjectDesc": {
+            "type": "string"
+          },
+          "SAP__Messages": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_rfm_assortment_module_002.v0001.SAP__Message-create"
+            }
+          },
+          "_ExplicitAssortmentModule": {
+            "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_rfm_assortment_module_002.v0001.ExplicitAssortmentModuleVersType-create"
+          }
+        },
+        "required": [
+          "AssortmentModuleVersionUUID",
+          "Language"
+        ],
+        "title": "Assortment Module Version - Text (for create)"
+      },
+      "com.sap.gateway.srvd_a2x.api_rfm_assortment_module_002.v0001.AssortmentModuleVersionTextType-update": {
+        "type": "object",
+        "properties": {
+          "AssortmentModuleObjectDesc": {
+            "type": "string"
+          },
+          "SAP__Messages": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_rfm_assortment_module_002.v0001.SAP__Message-update"
+            }
+          }
+        },
+        "title": "Assortment Module Version - Text (for update)"
+      },
+      "com.sap.gateway.srvd_a2x.api_rfm_assortment_module_002.v0001.ProductToExplicitAsstmtMdlVersType": {
+        "type": "object",
+        "properties": {
+          "AssortmentModuleUUID": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef",
+            "title": "Assortment UUID",
+            "description": "Universal Unique Identifier of Assortment"
+          },
+          "Product": {
+            "type": "string",
+            "maxLength": 40,
+            "title": "Material",
+            "description": "Material Number"
+          },
+          "ValidityStartDate": {
+            "type": "string",
+            "format": "date",
+            "example": "2017-04-13",
+            "title": "Assigned From",
+            "description": "Product Assignment Valid From"
+          },
+          "ValidityEndDate": {
+            "type": "string",
+            "format": "date",
+            "example": "2017-04-13",
+            "title": "Assigned To",
+            "description": "Product Assignment Valid To"
+          },
+          "ProductIsMandatoryInAssortment": {
+            "type": "boolean",
+            "title": "Mandatory",
+            "description": "Product Is Mandatory for Assortment Users"
+          },
+          "LastChangeDate": {
+            "type": "string",
+            "nullable": true,
+            "format": "date",
+            "example": "2017-04-13"
+          },
+          "LastChangedByUserName": {
+            "type": "string",
+            "maxLength": 12,
+            "title": "Changed By",
+            "description": "User Name of the User Who Last Changed an Object"
+          },
+          "AssortmentModuleObjectUUID": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef",
+            "title": "Assortment UUID",
+            "description": "Universal Unique Identifier of Assortment"
+          },
+          "AssortmentModuleName": {
+            "type": "string",
+            "maxLength": 100,
+            "title": "Assortment Module"
+          },
+          "SAP__Messages": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_rfm_assortment_module_002.v0001.SAP__Message"
+            }
+          },
+          "_ExplicitAssortmentModuleVers": {
+            "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_rfm_assortment_module_002.v0001.ExplicitAssortmentModuleVersType"
+          },
+          "_ProdToExplicitAsstmtMdl": {
+            "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_rfm_assortment_module_002.v0001.ProductToExplicitAssortmentMdlType"
+          }
+        },
+        "title": "Product Assignment to Assortment Module Version"
+      },
+      "com.sap.gateway.srvd_a2x.api_rfm_assortment_module_002.v0001.ProductToExplicitAsstmtMdlVersType-create": {
+        "type": "object",
+        "properties": {
+          "AssortmentModuleUUID": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef",
+            "title": "Assortment UUID",
+            "description": "Universal Unique Identifier of Assortment"
+          },
+          "Product": {
+            "type": "string",
+            "maxLength": 40,
+            "title": "Material",
+            "description": "Material Number"
+          },
+          "ValidityStartDate": {
+            "type": "string",
+            "format": "date",
+            "example": "2017-04-13",
+            "title": "Assigned From",
+            "description": "Product Assignment Valid From"
+          },
+          "ValidityEndDate": {
+            "type": "string",
+            "format": "date",
+            "example": "2017-04-13",
+            "title": "Assigned To",
+            "description": "Product Assignment Valid To"
+          },
+          "ProductIsMandatoryInAssortment": {
+            "type": "boolean",
+            "title": "Mandatory",
+            "description": "Product Is Mandatory for Assortment Users"
+          },
+          "AssortmentModuleName": {
+            "type": "string",
+            "maxLength": 100,
+            "title": "Assortment Module"
+          },
+          "SAP__Messages": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_rfm_assortment_module_002.v0001.SAP__Message-create"
+            }
+          },
+          "_ExplicitAssortmentModuleVers": {
+            "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_rfm_assortment_module_002.v0001.ExplicitAssortmentModuleVersType-create"
+          },
+          "_ProdToExplicitAsstmtMdl": {
+            "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_rfm_assortment_module_002.v0001.ProductToExplicitAssortmentMdlType-create"
+          }
+        },
+        "required": [
+          "AssortmentModuleUUID",
+          "Product",
+          "ValidityStartDate",
+          "ValidityEndDate"
+        ],
+        "title": "Product Assignment to Assortment Module Version (for create)"
+      },
+      "com.sap.gateway.srvd_a2x.api_rfm_assortment_module_002.v0001.ProductToExplicitAsstmtMdlVersType-update": {
+        "type": "object",
+        "properties": {
+          "ProductIsMandatoryInAssortment": {
+            "type": "boolean",
+            "title": "Mandatory",
+            "description": "Product Is Mandatory for Assortment Users"
+          },
+          "SAP__Messages": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_rfm_assortment_module_002.v0001.SAP__Message-update"
+            }
+          }
+        },
+        "title": "Product Assignment to Assortment Module Version (for update)"
+      },
+      "com.sap.gateway.srvd_a2x.api_rfm_assortment_module_002.v0001.ExplicitAssortmentModuleVersType": {
+        "type": "object",
+        "properties": {
+          "AssortmentModuleVersionUUID": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef",
+            "title": "Version UUID",
+            "description": "Universal Unique Identifier of Assortment Module Version"
+          },
+          "AssortmentModuleName": {
+            "type": "string",
+            "maxLength": 100,
+            "title": "Assortment Module"
+          },
+          "ValidityStartDate": {
+            "type": "string",
+            "nullable": true,
+            "format": "date",
+            "example": "2017-04-13",
+            "title": "Version Valid From",
+            "description": "Validity Start Date of an Assortment Module Version"
+          },
+          "ValidityEndDate": {
+            "type": "string",
+            "nullable": true,
+            "format": "date",
+            "example": "2017-04-13",
+            "title": "Version Valid To",
+            "description": "Validity End Date of an Assortment Module Version"
+          },
+          "LastChangeDate": {
+            "type": "string",
+            "nullable": true,
+            "format": "date",
+            "example": "2017-04-13"
+          },
+          "LastChangedByUserName": {
+            "type": "string",
+            "maxLength": 12,
+            "title": "Changed By",
+            "description": "User Name of the User Who Last Changed an Object"
+          },
+          "SAP__Messages": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_rfm_assortment_module_002.v0001.SAP__Message"
+            }
+          },
+          "_Product": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_rfm_assortment_module_002.v0001.ProductToExplicitAsstmtMdlVersType"
+            }
+          },
+          "_Text": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_rfm_assortment_module_002.v0001.AssortmentModuleVersionTextType"
+            }
+          }
+        },
+        "title": "Assortment Module Version"
+      },
+      "com.sap.gateway.srvd_a2x.api_rfm_assortment_module_002.v0001.ExplicitAssortmentModuleVersType-create": {
+        "type": "object",
+        "properties": {
+          "AssortmentModuleName": {
+            "type": "string",
+            "maxLength": 100,
+            "title": "Assortment Module"
+          },
+          "ValidityStartDate": {
+            "type": "string",
+            "nullable": true,
+            "format": "date",
+            "example": "2017-04-13",
+            "title": "Version Valid From",
+            "description": "Validity Start Date of an Assortment Module Version"
+          },
+          "ValidityEndDate": {
+            "type": "string",
+            "nullable": true,
+            "format": "date",
+            "example": "2017-04-13",
+            "title": "Version Valid To",
+            "description": "Validity End Date of an Assortment Module Version"
+          },
+          "SAP__Messages": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_rfm_assortment_module_002.v0001.SAP__Message-create"
+            }
+          },
+          "_Product": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_rfm_assortment_module_002.v0001.ProductToExplicitAsstmtMdlVersType-create"
+            }
+          },
+          "_Text": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_rfm_assortment_module_002.v0001.AssortmentModuleVersionTextType-create"
+            }
+          }
+        },
+        "title": "Assortment Module Version (for create)"
+      },
+      "com.sap.gateway.srvd_a2x.api_rfm_assortment_module_002.v0001.ExplicitAssortmentModuleVersType-update": {
+        "type": "object",
+        "properties": {
+          "AssortmentModuleName": {
+            "type": "string",
+            "maxLength": 100,
+            "title": "Assortment Module"
+          },
+          "ValidityStartDate": {
+            "type": "string",
+            "nullable": true,
+            "format": "date",
+            "example": "2017-04-13",
+            "title": "Version Valid From",
+            "description": "Validity Start Date of an Assortment Module Version"
+          },
+          "ValidityEndDate": {
+            "type": "string",
+            "nullable": true,
+            "format": "date",
+            "example": "2017-04-13",
+            "title": "Version Valid To",
+            "description": "Validity End Date of an Assortment Module Version"
+          },
+          "SAP__Messages": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_rfm_assortment_module_002.v0001.SAP__Message-update"
+            }
+          }
+        },
+        "title": "Assortment Module Version (for update)"
+      },
+      "com.sap.gateway.srvd_a2x.api_rfm_assortment_module_002.v0001.ExplicitAssortmentModuleUserType": {
+        "type": "object",
+        "properties": {
+          "AssortmentModuleUUID": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef",
+            "title": "Assortment UUID",
+            "description": "Universal Unique Identifier of Assortment"
+          },
+          "AssortmentModuleUser": {
+            "type": "string",
+            "maxLength": 10,
+            "title": "Assortment User"
+          },
+          "ValidityStartDate": {
+            "type": "string",
+            "format": "date",
+            "example": "2017-04-13",
+            "title": "Valid From"
+          },
+          "ValidityEndDate": {
+            "type": "string",
+            "nullable": true,
+            "format": "date",
+            "example": "2017-04-13",
+            "title": "Valid To"
+          },
+          "LastChangeDate": {
+            "type": "string",
+            "nullable": true,
+            "format": "date",
+            "example": "2017-04-13"
+          },
+          "LastChangedByUserName": {
+            "type": "string",
+            "maxLength": 12,
+            "title": "Changed By",
+            "description": "User Name of the User Who Last Changed an Object"
+          },
+          "SAP__Messages": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_rfm_assortment_module_002.v0001.SAP__Message"
+            }
+          }
+        },
+        "title": "Assortment User Assignment to Assortment Module"
+      },
+      "com.sap.gateway.srvd_a2x.api_rfm_assortment_module_002.v0001.ExplicitAssortmentModuleUserType-create": {
+        "type": "object",
+        "properties": {
+          "AssortmentModuleUUID": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef",
+            "title": "Assortment UUID",
+            "description": "Universal Unique Identifier of Assortment"
+          },
+          "AssortmentModuleUser": {
+            "type": "string",
+            "maxLength": 10,
+            "title": "Assortment User"
+          },
+          "ValidityStartDate": {
+            "type": "string",
+            "format": "date",
+            "example": "2017-04-13",
+            "title": "Valid From"
+          },
+          "ValidityEndDate": {
+            "type": "string",
+            "nullable": true,
+            "format": "date",
+            "example": "2017-04-13",
+            "title": "Valid To"
+          },
+          "LastChangeDate": {
+            "type": "string",
+            "nullable": true,
+            "format": "date",
+            "example": "2017-04-13"
+          },
+          "LastChangedByUserName": {
+            "type": "string",
+            "maxLength": 12,
+            "title": "Changed By",
+            "description": "User Name of the User Who Last Changed an Object"
+          },
+          "SAP__Messages": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_rfm_assortment_module_002.v0001.SAP__Message-create"
+            }
+          }
+        },
+        "required": [
+          "AssortmentModuleUUID",
+          "AssortmentModuleUser",
+          "ValidityStartDate"
+        ],
+        "title": "Assortment User Assignment to Assortment Module (for create)"
+      },
+      "com.sap.gateway.srvd_a2x.api_rfm_assortment_module_002.v0001.ExplicitAssortmentModuleUserType-update": {
+        "type": "object",
+        "properties": {
+          "ValidityEndDate": {
+            "type": "string",
+            "nullable": true,
+            "format": "date",
+            "example": "2017-04-13",
+            "title": "Valid To"
+          },
+          "LastChangeDate": {
+            "type": "string",
+            "nullable": true,
+            "format": "date",
+            "example": "2017-04-13"
+          },
+          "LastChangedByUserName": {
+            "type": "string",
+            "maxLength": 12,
+            "title": "Changed By",
+            "description": "User Name of the User Who Last Changed an Object"
+          },
+          "SAP__Messages": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_rfm_assortment_module_002.v0001.SAP__Message-update"
+            }
+          }
+        },
+        "title": "Assortment User Assignment to Assortment Module (for update)"
+      },
+      "com.sap.gateway.srvd_a2x.api_rfm_assortment_module_002.v0001.ExplicitAssortmentModuleType": {
+        "type": "object",
+        "properties": {
+          "AssortmentModuleUUID": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef",
+            "title": "Assortment UUID",
+            "description": "Universal Unique Identifier of Assortment"
+          },
+          "AssortmentModuleName": {
+            "type": "string",
+            "maxLength": 100,
+            "title": "Assortment Module"
+          },
+          "LastChangeDate": {
+            "type": "string",
+            "nullable": true,
+            "format": "date",
+            "example": "2017-04-13"
+          },
+          "SAP__Messages": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_rfm_assortment_module_002.v0001.SAP__Message"
+            }
+          },
+          "_AssortmentUser": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_rfm_assortment_module_002.v0001.ExplicitAssortmentModuleUserType"
+            }
+          },
+          "_Exclusion": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_rfm_assortment_module_002.v0001.ExplctAsstmtMdlUsrProdExclsn_Type"
+            }
+          },
+          "_Product": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_rfm_assortment_module_002.v0001.ProductToExplicitAssortmentMdlType"
+            }
+          },
+          "_Version": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_rfm_assortment_module_002.v0001.ExplicitAssortmentModuleVersType"
+            }
+          }
+        },
+        "title": "Assortment Module"
+      },
+      "com.sap.gateway.srvd_a2x.api_rfm_assortment_module_002.v0001.ExplicitAssortmentModuleType-create": {
+        "type": "object",
+        "properties": {
+          "AssortmentModuleName": {
+            "type": "string",
+            "maxLength": 100,
+            "title": "Assortment Module"
+          },
+          "SAP__Messages": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_rfm_assortment_module_002.v0001.SAP__Message-create"
+            }
+          },
+          "_AssortmentUser": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_rfm_assortment_module_002.v0001.ExplicitAssortmentModuleUserType-create"
+            }
+          },
+          "_Exclusion": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_rfm_assortment_module_002.v0001.ExplctAsstmtMdlUsrProdExclsn_Type-create"
+            }
+          },
+          "_Product": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_rfm_assortment_module_002.v0001.ProductToExplicitAssortmentMdlType-create"
+            }
+          },
+          "_Version": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_rfm_assortment_module_002.v0001.ExplicitAssortmentModuleVersType-create"
+            }
+          }
+        },
+        "required": [
+          "AssortmentModuleName"
+        ],
+        "title": "Assortment Module (for create)"
+      },
+      "com.sap.gateway.srvd_a2x.api_rfm_assortment_module_002.v0001.ExplicitAssortmentModuleType-update": {
+        "type": "object",
+        "properties": {
+          "AssortmentModuleName": {
+            "type": "string",
+            "maxLength": 100,
+            "title": "Assortment Module"
+          },
+          "SAP__Messages": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_rfm_assortment_module_002.v0001.SAP__Message-update"
+            }
+          }
+        },
+        "title": "Assortment Module (for update)"
+      },
+      "com.sap.gateway.srvd_a2x.api_rfm_assortment_module_002.v0001.ProductToExplicitAssortmentMdlType": {
+        "type": "object",
+        "properties": {
+          "AssortmentModuleUUID": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef",
+            "title": "Assortment UUID",
+            "description": "Universal Unique Identifier of Assortment"
+          },
+          "Product": {
+            "type": "string",
+            "maxLength": 40,
+            "title": "Material",
+            "description": "Material Number"
+          },
+          "AssortmentModuleName": {
+            "type": "string",
+            "maxLength": 100,
+            "title": "Assortment Module"
+          },
+          "ProductIsMandatoryInAssortment": {
+            "type": "boolean",
+            "title": "Mandatory",
+            "description": "Product Is Mandatory for Assortment Users"
+          },
+          "ValidityStartDate": {
+            "type": "string",
+            "nullable": true,
+            "format": "date",
+            "example": "2017-04-13",
+            "title": "Valid From"
+          },
+          "ValidityEndDate": {
+            "type": "string",
+            "nullable": true,
+            "format": "date",
+            "example": "2017-04-13",
+            "title": "Valid To"
+          },
+          "LastChangeDate": {
+            "type": "string",
+            "nullable": true,
+            "format": "date",
+            "example": "2017-04-13"
+          },
+          "SAP__Messages": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_rfm_assortment_module_002.v0001.SAP__Message"
+            }
+          },
+          "_ProdToExplctMdlVers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_rfm_assortment_module_002.v0001.ProductToExplicitAsstmtMdlVersType"
+            }
+          }
+        },
+        "title": "Product Assignment to Assortment Module"
+      },
+      "com.sap.gateway.srvd_a2x.api_rfm_assortment_module_002.v0001.ProductToExplicitAssortmentMdlType-create": {
+        "type": "object",
+        "properties": {
+          "AssortmentModuleUUID": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef",
+            "title": "Assortment UUID",
+            "description": "Universal Unique Identifier of Assortment"
+          },
+          "Product": {
+            "type": "string",
+            "maxLength": 40,
+            "title": "Material",
+            "description": "Material Number"
+          },
+          "AssortmentModuleName": {
+            "type": "string",
+            "maxLength": 100,
+            "title": "Assortment Module"
+          },
+          "ProductIsMandatoryInAssortment": {
+            "type": "boolean",
+            "title": "Mandatory",
+            "description": "Product Is Mandatory for Assortment Users"
+          },
+          "ValidityStartDate": {
+            "type": "string",
+            "nullable": true,
+            "format": "date",
+            "example": "2017-04-13",
+            "title": "Valid From"
+          },
+          "ValidityEndDate": {
+            "type": "string",
+            "nullable": true,
+            "format": "date",
+            "example": "2017-04-13",
+            "title": "Valid To"
+          },
+          "SAP__Messages": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_rfm_assortment_module_002.v0001.SAP__Message-create"
+            }
+          },
+          "_ProdToExplctMdlVers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_rfm_assortment_module_002.v0001.ProductToExplicitAsstmtMdlVersType-create"
+            }
+          }
+        },
+        "required": [
+          "AssortmentModuleUUID",
+          "Product",
+          "AssortmentModuleName"
+        ],
+        "title": "Product Assignment to Assortment Module (for create)"
+      },
+      "com.sap.gateway.srvd_a2x.api_rfm_assortment_module_002.v0001.ProductToExplicitAssortmentMdlType-update": {
+        "type": "object",
+        "properties": {
+          "ProductIsMandatoryInAssortment": {
+            "type": "boolean",
+            "title": "Mandatory",
+            "description": "Product Is Mandatory for Assortment Users"
+          },
+          "ValidityStartDate": {
+            "type": "string",
+            "nullable": true,
+            "format": "date",
+            "example": "2017-04-13",
+            "title": "Valid From"
+          },
+          "ValidityEndDate": {
+            "type": "string",
+            "nullable": true,
+            "format": "date",
+            "example": "2017-04-13",
+            "title": "Valid To"
+          },
+          "SAP__Messages": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_rfm_assortment_module_002.v0001.SAP__Message-update"
+            }
+          }
+        },
+        "title": "Product Assignment to Assortment Module (for update)"
+      },
+      "com.sap.gateway.srvd_a2x.api_rfm_assortment_module_002.v0001.ExplctAsstmtMdlUsrProdExclsn_Type": {
+        "type": "object",
+        "properties": {
+          "AssortmentModuleUUID": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef",
+            "title": "Assortment UUID",
+            "description": "Universal Unique Identifier of Assortment"
+          },
+          "Product": {
+            "type": "string",
+            "maxLength": 40,
+            "title": "Material",
+            "description": "Material Number"
+          },
+          "AssortmentModuleUser": {
+            "type": "string",
+            "maxLength": 10,
+            "title": "Customer No Plant",
+            "description": "Customer Number of Plant"
+          },
+          "LastChangeDate": {
+            "type": "string",
+            "nullable": true,
+            "format": "date",
+            "example": "2017-04-13"
+          },
+          "SAP__Messages": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_rfm_assortment_module_002.v0001.SAP__Message"
+            }
+          }
+        },
+        "title": "Product Exclusion from Assortment Module for Assortment User"
+      },
+      "com.sap.gateway.srvd_a2x.api_rfm_assortment_module_002.v0001.ExplctAsstmtMdlUsrProdExclsn_Type-create": {
+        "type": "object",
+        "properties": {
+          "AssortmentModuleUUID": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01234567-89ab-cdef-0123-456789abcdef",
+            "title": "Assortment UUID",
+            "description": "Universal Unique Identifier of Assortment"
+          },
+          "Product": {
+            "type": "string",
+            "maxLength": 40,
+            "title": "Material",
+            "description": "Material Number"
+          },
+          "AssortmentModuleUser": {
+            "type": "string",
+            "maxLength": 10,
+            "title": "Customer No Plant",
+            "description": "Customer Number of Plant"
+          },
+          "SAP__Messages": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_rfm_assortment_module_002.v0001.SAP__Message-create"
+            }
+          }
+        },
+        "required": [
+          "AssortmentModuleUUID",
+          "Product",
+          "AssortmentModuleUser"
+        ],
+        "title": "Product Exclusion from Assortment Module for Assortment User (for create)"
+      },
+      "com.sap.gateway.srvd_a2x.api_rfm_assortment_module_002.v0001.ExplctAsstmtMdlUsrProdExclsn_Type-update": {
+        "type": "object",
+        "properties": {
+          "SAP__Messages": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_rfm_assortment_module_002.v0001.SAP__Message-update"
+            }
+          }
+        },
+        "title": "Product Exclusion from Assortment Module for Assortment User (for update)"
+      },
+      "com.sap.gateway.srvd_a2x.api_rfm_assortment_module_002.v0001.SAP__Message": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "target": {
+            "type": "string",
+            "nullable": true
+          },
+          "additionalTargets": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "transition": {
+            "type": "boolean"
+          },
+          "numericSeverity": {
+            "type": "integer",
+            "format": "uint8"
+          },
+          "longtextUrl": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "title": "SAP__Message"
+      },
+      "com.sap.gateway.srvd_a2x.api_rfm_assortment_module_002.v0001.SAP__Message-create": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "target": {
+            "type": "string",
+            "nullable": true
+          },
+          "additionalTargets": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "transition": {
+            "type": "boolean"
+          },
+          "numericSeverity": {
+            "type": "integer",
+            "format": "uint8"
+          },
+          "longtextUrl": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "title": "SAP__Message (for create)"
+      },
+      "com.sap.gateway.srvd_a2x.api_rfm_assortment_module_002.v0001.SAP__Message-update": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "target": {
+            "type": "string",
+            "nullable": true
+          },
+          "additionalTargets": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "transition": {
+            "type": "boolean"
+          },
+          "numericSeverity": {
+            "type": "integer",
+            "format": "uint8"
+          },
+          "longtextUrl": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "title": "SAP__Message (for update)"
+      },
+      "count": {
+        "anyOf": [
+          {
+            "type": "number"
+          },
+          {
+            "type": "string"
+          }
+        ],
+        "description": "The number of entities in the collection. Available when using the [$count](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptioncount) query option."
+      },
+      "error": {
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "properties": {
+          "error": {
+            "type": "object",
+            "required": [
+              "code",
+              "message"
+            ],
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "target": {
+                "type": "string"
+              },
+              "details": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "code",
+                    "message"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "target": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "innererror": {
+                "type": "object",
+                "description": "The structure of this object is service-specific"
+              }
+            }
+          }
+        }
+      }
+    },
+    "parameters": {
+      "top": {
+        "name": "$top",
+        "in": "query",
+        "description": "Show only the first n items, see [Paging - Top](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptiontop)",
+        "schema": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "example": 50
+      },
+      "skip": {
+        "name": "$skip",
+        "in": "query",
+        "description": "Skip the first n items, see [Paging - Skip](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionskip)",
+        "schema": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "count": {
+        "name": "$count",
+        "in": "query",
+        "description": "Include count of items, see [Count](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptioncount)",
+        "schema": {
+          "type": "boolean"
+        }
+      },
+      "search": {
+        "name": "$search",
+        "in": "query",
+        "description": "Search items by search phrases, see [Searching](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionsearch)",
+        "schema": {
+          "type": "string"
+        }
+      }
+    },
+    "responses": {
+      "error": {
+        "description": "Error",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/error"
+            }
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "OAuth2Auth": {
+        "type": "oauth2",
+        "flows": {
+          "authorizationCode": {
+            "scopes": {},
+            "refreshUrl": "https://{host}:{port}",
+            "authorizationUrl": "https://{host}:{port}",
+            "tokenUrl": "https://{host}:{port}"
+          }
+        }
+      },
+      "BasicAuth": {
+        "type": "http",
+        "scheme": "basic"
+      }
+    }
+  },
+  "security": [
+    {
+      "OAuth2Auth": []
+    },
+    {
+      "BasicAuth": []
+    }
+  ]
+}

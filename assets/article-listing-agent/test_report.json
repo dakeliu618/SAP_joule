@@ -1,0 +1,179 @@
+{
+  "summary": {
+    "total": 27,
+    "passed": 27,
+    "failed": 0,
+    "score": 100.0
+  },
+  "sections": [
+    {
+      "name": "Structure Tests",
+      "marker": "structure",
+      "total": 3,
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "score": 100.0,
+      "tests": [
+        {
+          "name": "test_agent_directory_exists",
+          "outcome": "passed",
+          "duration": 0.0002
+        },
+        {
+          "name": "test_app_directory_exists",
+          "outcome": "passed",
+          "duration": 0.0002
+        },
+        {
+          "name": "test_requirements_txt_exists",
+          "outcome": "passed",
+          "duration": 0.0002
+        }
+      ]
+    },
+    {
+      "name": "Server Tests",
+      "marker": "server",
+      "total": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "score": 100.0,
+      "tests": [
+        {
+          "name": "test_server_starts",
+          "outcome": "passed",
+          "duration": 0.0004
+        },
+        {
+          "name": "test_agent_card_endpoint",
+          "outcome": "passed",
+          "duration": 0.0251
+        }
+      ]
+    },
+    {
+      "name": "Agent Tests",
+      "marker": "agent_tests",
+      "total": 22,
+      "passed": 22,
+      "failed": 0,
+      "skipped": 0,
+      "score": 100.0,
+      "tests": [
+        {
+          "name": "test_check_article_listing_with_site",
+          "outcome": "passed",
+          "duration": 0.1098
+        },
+        {
+          "name": "test_check_article_listing_without_site",
+          "outcome": "passed",
+          "duration": 0.001
+        },
+        {
+          "name": "test_check_article_listing_is_readonly",
+          "outcome": "passed",
+          "duration": 0.0009
+        },
+        {
+          "name": "test_detect_slow_movers_default_threshold",
+          "outcome": "passed",
+          "duration": 0.0044
+        },
+        {
+          "name": "test_detect_slow_movers_custom_threshold",
+          "outcome": "passed",
+          "duration": 0.0009
+        },
+        {
+          "name": "test_detect_slow_movers_with_site_filter",
+          "outcome": "passed",
+          "duration": 0.0009
+        },
+        {
+          "name": "test_detect_slow_movers_is_readonly",
+          "outcome": "passed",
+          "duration": 0.0009
+        },
+        {
+          "name": "test_execute_delisting_requires_confirmation",
+          "outcome": "passed",
+          "duration": 0.0043
+        },
+        {
+          "name": "test_execute_delisting_default_not_confirmed",
+          "outcome": "passed",
+          "duration": 0.0009
+        },
+        {
+          "name": "test_execute_delisting_success_single_record",
+          "outcome": "passed",
+          "duration": 0.0009
+        },
+        {
+          "name": "test_execute_delisting_success_multiple_records",
+          "outcome": "passed",
+          "duration": 0.0008
+        },
+        {
+          "name": "test_execute_listing_requires_confirmation",
+          "outcome": "passed",
+          "duration": 0.0049
+        },
+        {
+          "name": "test_execute_listing_default_not_confirmed",
+          "outcome": "passed",
+          "duration": 0.001
+        },
+        {
+          "name": "test_execute_listing_success_with_confirmation",
+          "outcome": "passed",
+          "duration": 0.001
+        },
+        {
+          "name": "test_execute_listing_with_valid_to",
+          "outcome": "passed",
+          "duration": 0.0009
+        },
+        {
+          "name": "test_agent_listing_status_query",
+          "outcome": "passed",
+          "duration": 2.9901
+        },
+        {
+          "name": "test_agent_slow_mover_detection_query",
+          "outcome": "passed",
+          "duration": 0.0206
+        },
+        {
+          "name": "test_agent_stream_returns_generator",
+          "outcome": "passed",
+          "duration": 0.02
+        },
+        {
+          "name": "test_resolve_by_category",
+          "outcome": "passed",
+          "duration": 0.0059
+        },
+        {
+          "name": "test_resolve_by_color_and_size",
+          "outcome": "passed",
+          "duration": 0.001
+        },
+        {
+          "name": "test_resolve_by_vendor",
+          "outcome": "passed",
+          "duration": 0.0009
+        },
+        {
+          "name": "test_resolve_returns_note",
+          "outcome": "passed",
+          "duration": 0.0009
+        }
+      ],
+      "coverage": 84.73
+    }
+  ]
+}

@@ -1,0 +1,3171 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Merchandise Category (A2X)",
+    "version": "1.0.0",
+    "description": "This service enables you to create, read, update, and delete merchandise category data.\r\nIt includes assignment of characteristic to merchandise category, assignment of merchandise category to merchandise category hierarchy node, and characteristic value restriction."
+  },
+  "externalDocs": {
+    "description": "Business Documentation",
+    "url": "https://help.sap.com/http.svc/ahp2/SAP_S4HANA_CLOUD_PE/2025.001/EN/cc/f064f8e55748678c2854b14fb5e85e/frameset.htm"
+  },
+  "x-sap-api-type": "ODATAV4",
+  "x-sap-shortText": "Create and maintain merchandise category data using this synchronous inbound service",
+  "x-sap-software-min-version": "2025",
+  "x-sap-ext-overview": [
+    {
+      "name": "Authentication Methods",
+      "values": [
+        {
+          "text": "x509",
+          "format": "plain"
+        }
+      ]
+    },
+    {
+      "name": "Service Group Name",
+      "values": [
+        {
+          "text": "API_MERCHANDISECATEGORY",
+          "format": "plain"
+        }
+      ]
+    },
+    {
+      "name": "Business Object",
+      "values": [
+        {
+          "text": "Merchandise Category",
+          "format": "plain"
+        }
+      ]
+    }
+  ],
+  "x-sap-stateInfo": {
+    "state": "Deprecated",
+    "deprecationDate": "2025-04-28",
+    "successorApi": "https://api.sap.com/api/sap-s4-OP_MERCHANDISECATEGORY_0002-v2"
+  },
+  "servers": [
+    {
+      "url": "https://{host}:{port}/sap/opu/odata4/sap/api_merchandisecategory/srvd_a2x/sap/merchandisecategory/0001",
+      "variables": {
+        "host": {
+          "default": ""
+        },
+        "port": {
+          "default": ""
+        }
+      }
+    }
+  ],
+  "x-sap-extensible": {
+    "supported": "no"
+  },
+  "tags": [
+    {
+      "name": "Merchandise Category"
+    },
+    {
+      "name": "Merchandise Category text"
+    },
+    {
+      "name": "Merchandise Category Characteristic"
+    },
+    {
+      "name": "Merchandise Cat Charc Value Restriction"
+    }
+  ],
+  "paths": {
+    "/MerchandiseCategory": {
+      "get": {
+        "summary": "Get entities from MerchandiseCategory",
+        "tags": [
+          "Merchandise Category"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/top"
+          },
+          {
+            "$ref": "#/components/parameters/skip"
+          },
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/count"
+          },
+          {
+            "name": "$orderby",
+            "in": "query",
+            "description": "Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "MerchandiseCategory",
+                  "MerchandiseCategory desc",
+                  "ContactPersonStdDepartment",
+                  "ContactPersonStdDepartment desc",
+                  "Division",
+                  "Division desc",
+                  "AuthorizationGroup",
+                  "AuthorizationGroup desc",
+                  "MaterialGroupRefMaterial",
+                  "MaterialGroupRefMaterial desc",
+                  "ValuationClass",
+                  "ValuationClass desc",
+                  "PurchasingValueKey",
+                  "PurchasingValueKey desc",
+                  "LastChangeDateTime",
+                  "LastChangeDateTime desc",
+                  "MrchdsCategoryHierarchyNode",
+                  "MrchdsCategoryHierarchyNode desc",
+                  "SAP__Messages",
+                  "SAP__Messages desc"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "MerchandiseCategory",
+                  "ContactPersonStdDepartment",
+                  "Division",
+                  "AuthorizationGroup",
+                  "MaterialGroupRefMaterial",
+                  "ValuationClass",
+                  "PurchasingValueKey",
+                  "LastChangeDateTime",
+                  "MrchdsCategoryHierarchyNode",
+                  "SAP__Messages"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$expand",
+            "in": "query",
+            "description": "Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "*",
+                  "_MerchandiseCategoryTextTP",
+                  "_MrchdsCatCharacteristicTP",
+                  "_MrchdsCatCharcValRstrcnTP"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entities",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Collection of MerchandiseCategory_Type",
+                  "type": "object",
+                  "properties": {
+                    "@odata.count": {
+                      "$ref": "#/components/schemas/count"
+                    },
+                    "value": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_merchandisecategory.v0001.MerchandiseCategory_Type"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      },
+      "post": {
+        "summary": "Add new entity to MerchandiseCategory",
+        "tags": [
+          "Merchandise Category"
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "New entity",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_merchandisecategory.v0001.MerchandiseCategory_Type-create"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_merchandisecategory.v0001.MerchandiseCategory_Type"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/MerchandiseCategory/{MerchandiseCategory}": {
+      "parameters": [
+        {
+          "name": "MerchandiseCategory",
+          "in": "path",
+          "required": true,
+          "description": "Merchandise Category",
+          "schema": {
+            "type": "string",
+            "maxLength": 9
+          }
+        }
+      ],
+      "get": {
+        "summary": "Get entity from MerchandiseCategory by key",
+        "tags": [
+          "Merchandise Category"
+        ],
+        "parameters": [
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "MerchandiseCategory",
+                  "ContactPersonStdDepartment",
+                  "Division",
+                  "AuthorizationGroup",
+                  "MaterialGroupRefMaterial",
+                  "ValuationClass",
+                  "PurchasingValueKey",
+                  "LastChangeDateTime",
+                  "MrchdsCategoryHierarchyNode",
+                  "SAP__Messages"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$expand",
+            "in": "query",
+            "description": "Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "*",
+                  "_MerchandiseCategoryTextTP",
+                  "_MrchdsCatCharacteristicTP",
+                  "_MrchdsCatCharcValRstrcnTP"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_merchandisecategory.v0001.MerchandiseCategory_Type"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      },
+      "patch": {
+        "summary": "Update entity in MerchandiseCategory",
+        "tags": [
+          "Merchandise Category"
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "New property values",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_merchandisecategory.v0001.MerchandiseCategory_Type-update"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Success"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Delete entity from MerchandiseCategory",
+        "tags": [
+          "Merchandise Category"
+        ],
+        "responses": {
+          "204": {
+            "description": "Success"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/MerchandiseCategory/{MerchandiseCategory}/_MerchandiseCategoryTextTP": {
+      "parameters": [
+        {
+          "name": "MerchandiseCategory",
+          "in": "path",
+          "required": true,
+          "description": "Merchandise Category",
+          "schema": {
+            "type": "string",
+            "maxLength": 9
+          }
+        }
+      ],
+      "get": {
+        "summary": "Get entities from related _MerchandiseCategoryTextTP",
+        "tags": [
+          "Merchandise Category",
+          "Merchandise Category text"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/top"
+          },
+          {
+            "$ref": "#/components/parameters/skip"
+          },
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/count"
+          },
+          {
+            "name": "$orderby",
+            "in": "query",
+            "description": "Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "MerchandiseCategory",
+                  "MerchandiseCategory desc",
+                  "Language",
+                  "Language desc",
+                  "MerchandiseCategoryName",
+                  "MerchandiseCategoryName desc",
+                  "MerchandiseCategoryText",
+                  "MerchandiseCategoryText desc",
+                  "SAP__Messages",
+                  "SAP__Messages desc"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "MerchandiseCategory",
+                  "Language",
+                  "MerchandiseCategoryName",
+                  "MerchandiseCategoryText",
+                  "SAP__Messages"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$expand",
+            "in": "query",
+            "description": "Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "*",
+                  "_MerchandiseCategoryTP"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entities",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Collection of MerchandiseCategoryText_Type",
+                  "type": "object",
+                  "properties": {
+                    "@odata.count": {
+                      "$ref": "#/components/schemas/count"
+                    },
+                    "value": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_merchandisecategory.v0001.MerchandiseCategoryText_Type"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      },
+      "post": {
+        "summary": "Add new entity to related _MerchandiseCategoryTextTP",
+        "tags": [
+          "Merchandise Category",
+          "Merchandise Category text"
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "New entity",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_merchandisecategory.v0001.MerchandiseCategoryText_Type-create"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_merchandisecategory.v0001.MerchandiseCategoryText_Type"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/MerchandiseCategory/{MerchandiseCategory}/_MrchdsCatCharacteristicTP": {
+      "parameters": [
+        {
+          "name": "MerchandiseCategory",
+          "in": "path",
+          "required": true,
+          "description": "Merchandise Category",
+          "schema": {
+            "type": "string",
+            "maxLength": 9
+          }
+        }
+      ],
+      "get": {
+        "summary": "Get entities from related _MrchdsCatCharacteristicTP",
+        "tags": [
+          "Merchandise Category",
+          "Merchandise Category Characteristic"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/top"
+          },
+          {
+            "$ref": "#/components/parameters/skip"
+          },
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/count"
+          },
+          {
+            "name": "$orderby",
+            "in": "query",
+            "description": "Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "MerchandiseCategory",
+                  "MerchandiseCategory desc",
+                  "Characteristic",
+                  "Characteristic desc",
+                  "CharcInternalID",
+                  "CharcInternalID desc",
+                  "SAP__Messages",
+                  "SAP__Messages desc"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "MerchandiseCategory",
+                  "Characteristic",
+                  "CharcInternalID",
+                  "SAP__Messages"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$expand",
+            "in": "query",
+            "description": "Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "*",
+                  "_MerchandiseCategoryTP"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entities",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Collection of MrchdsCatCharacteristic_Type",
+                  "type": "object",
+                  "properties": {
+                    "@odata.count": {
+                      "$ref": "#/components/schemas/count"
+                    },
+                    "value": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_merchandisecategory.v0001.MrchdsCatCharacteristic_Type"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      },
+      "post": {
+        "summary": "Add new entity to related _MrchdsCatCharacteristicTP",
+        "tags": [
+          "Merchandise Category",
+          "Merchandise Category Characteristic"
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "New entity",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_merchandisecategory.v0001.MrchdsCatCharacteristic_Type-create"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_merchandisecategory.v0001.MrchdsCatCharacteristic_Type"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/MerchandiseCategory/{MerchandiseCategory}/_MrchdsCatCharcValRstrcnTP": {
+      "parameters": [
+        {
+          "name": "MerchandiseCategory",
+          "in": "path",
+          "required": true,
+          "description": "Merchandise Category",
+          "schema": {
+            "type": "string",
+            "maxLength": 9
+          }
+        }
+      ],
+      "get": {
+        "summary": "Get entities from related _MrchdsCatCharcValRstrcnTP",
+        "tags": [
+          "Merchandise Category",
+          "Merchandise Cat Charc Value Restriction"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/top"
+          },
+          {
+            "$ref": "#/components/parameters/skip"
+          },
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/count"
+          },
+          {
+            "name": "$orderby",
+            "in": "query",
+            "description": "Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "MerchandiseCategory",
+                  "MerchandiseCategory desc",
+                  "Characteristic",
+                  "Characteristic desc",
+                  "ClfnCharcValuePositionNumber",
+                  "ClfnCharcValuePositionNumber desc",
+                  "ClfnObjectID",
+                  "ClfnObjectID desc",
+                  "CharcInternalID",
+                  "CharcInternalID desc",
+                  "CharcValue",
+                  "CharcValue desc",
+                  "CharcFromNumericValue",
+                  "CharcFromNumericValue desc",
+                  "CharcFromNumericValueUnit",
+                  "CharcFromNumericValueUnit desc",
+                  "CharcToNumericValue",
+                  "CharcToNumericValue desc",
+                  "CharcToNumericValueUnit",
+                  "CharcToNumericValueUnit desc",
+                  "CharcValueIntervalType",
+                  "CharcValueIntervalType desc",
+                  "IsDeleted",
+                  "IsDeleted desc",
+                  "CharcFromDecimalValue",
+                  "CharcFromDecimalValue desc",
+                  "CharcToDecimalValue",
+                  "CharcToDecimalValue desc",
+                  "CharcFromAmount",
+                  "CharcFromAmount desc",
+                  "CharcToAmount",
+                  "CharcToAmount desc",
+                  "Currency",
+                  "Currency desc",
+                  "CharcFromDate",
+                  "CharcFromDate desc",
+                  "CharcToDate",
+                  "CharcToDate desc",
+                  "CharcFromTime",
+                  "CharcFromTime desc",
+                  "CharcToTime",
+                  "CharcToTime desc",
+                  "SAP__Messages",
+                  "SAP__Messages desc"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "MerchandiseCategory",
+                  "Characteristic",
+                  "ClfnCharcValuePositionNumber",
+                  "ClfnObjectID",
+                  "CharcInternalID",
+                  "CharcValue",
+                  "CharcFromNumericValue",
+                  "CharcFromNumericValueUnit",
+                  "CharcToNumericValue",
+                  "CharcToNumericValueUnit",
+                  "CharcValueIntervalType",
+                  "IsDeleted",
+                  "CharcFromDecimalValue",
+                  "CharcToDecimalValue",
+                  "CharcFromAmount",
+                  "CharcToAmount",
+                  "Currency",
+                  "CharcFromDate",
+                  "CharcToDate",
+                  "CharcFromTime",
+                  "CharcToTime",
+                  "SAP__Messages"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$expand",
+            "in": "query",
+            "description": "Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "*",
+                  "_MerchandiseCategoryTP"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entities",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Collection of MrchdsCatCharcValRstrcn_Type",
+                  "type": "object",
+                  "properties": {
+                    "@odata.count": {
+                      "$ref": "#/components/schemas/count"
+                    },
+                    "value": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_merchandisecategory.v0001.MrchdsCatCharcValRstrcn_Type"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      },
+      "post": {
+        "summary": "Add new entity to related _MrchdsCatCharcValRstrcnTP",
+        "tags": [
+          "Merchandise Category",
+          "Merchandise Cat Charc Value Restriction"
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "New entity",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_merchandisecategory.v0001.MrchdsCatCharcValRstrcn_Type-create"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_merchandisecategory.v0001.MrchdsCatCharcValRstrcn_Type"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/MerchandiseCategoryText": {
+      "get": {
+        "summary": "Get entities from MerchandiseCategoryText",
+        "tags": [
+          "Merchandise Category text"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/top"
+          },
+          {
+            "$ref": "#/components/parameters/skip"
+          },
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/count"
+          },
+          {
+            "name": "$orderby",
+            "in": "query",
+            "description": "Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "MerchandiseCategory",
+                  "MerchandiseCategory desc",
+                  "Language",
+                  "Language desc",
+                  "MerchandiseCategoryName",
+                  "MerchandiseCategoryName desc",
+                  "MerchandiseCategoryText",
+                  "MerchandiseCategoryText desc",
+                  "SAP__Messages",
+                  "SAP__Messages desc"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "MerchandiseCategory",
+                  "Language",
+                  "MerchandiseCategoryName",
+                  "MerchandiseCategoryText",
+                  "SAP__Messages"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$expand",
+            "in": "query",
+            "description": "Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "*",
+                  "_MerchandiseCategoryTP"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entities",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Collection of MerchandiseCategoryText_Type",
+                  "type": "object",
+                  "properties": {
+                    "@odata.count": {
+                      "$ref": "#/components/schemas/count"
+                    },
+                    "value": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_merchandisecategory.v0001.MerchandiseCategoryText_Type"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/MerchandiseCategoryText/{MerchandiseCategory}/{Language}": {
+      "parameters": [
+        {
+          "name": "MerchandiseCategory",
+          "in": "path",
+          "required": true,
+          "description": "Material Group",
+          "schema": {
+            "type": "string",
+            "maxLength": 9
+          }
+        },
+        {
+          "name": "Language",
+          "in": "path",
+          "required": true,
+          "description": "Language Key",
+          "schema": {
+            "type": "string",
+            "maxLength": 2
+          }
+        }
+      ],
+      "get": {
+        "summary": "Get entity from MerchandiseCategoryText by key",
+        "tags": [
+          "Merchandise Category text"
+        ],
+        "parameters": [
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "MerchandiseCategory",
+                  "Language",
+                  "MerchandiseCategoryName",
+                  "MerchandiseCategoryText",
+                  "SAP__Messages"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$expand",
+            "in": "query",
+            "description": "Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "*",
+                  "_MerchandiseCategoryTP"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_merchandisecategory.v0001.MerchandiseCategoryText_Type"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      },
+      "patch": {
+        "summary": "Update entity in MerchandiseCategoryText",
+        "tags": [
+          "Merchandise Category text"
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "New property values",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_merchandisecategory.v0001.MerchandiseCategoryText_Type-update"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Success"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Delete entity from MerchandiseCategoryText",
+        "tags": [
+          "Merchandise Category text"
+        ],
+        "responses": {
+          "204": {
+            "description": "Success"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/MerchandiseCategoryText/{MerchandiseCategory}/{Language}/_MerchandiseCategoryTP": {
+      "parameters": [
+        {
+          "name": "MerchandiseCategory",
+          "in": "path",
+          "required": true,
+          "description": "Material Group",
+          "schema": {
+            "type": "string",
+            "maxLength": 9
+          }
+        },
+        {
+          "name": "Language",
+          "in": "path",
+          "required": true,
+          "description": "Language Key",
+          "schema": {
+            "type": "string",
+            "maxLength": 2
+          }
+        }
+      ],
+      "get": {
+        "summary": "Get related _MerchandiseCategoryTP",
+        "tags": [
+          "Merchandise Category text",
+          "Merchandise Category"
+        ],
+        "parameters": [
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "MerchandiseCategory",
+                  "ContactPersonStdDepartment",
+                  "Division",
+                  "AuthorizationGroup",
+                  "MaterialGroupRefMaterial",
+                  "ValuationClass",
+                  "PurchasingValueKey",
+                  "LastChangeDateTime",
+                  "MrchdsCategoryHierarchyNode",
+                  "SAP__Messages"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$expand",
+            "in": "query",
+            "description": "Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "*",
+                  "_MerchandiseCategoryTextTP",
+                  "_MrchdsCatCharacteristicTP",
+                  "_MrchdsCatCharcValRstrcnTP"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_merchandisecategory.v0001.MerchandiseCategory_Type"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/MrchdsCatCharacteristic": {
+      "get": {
+        "summary": "Get entities from MrchdsCatCharacteristic",
+        "tags": [
+          "Merchandise Category Characteristic"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/top"
+          },
+          {
+            "$ref": "#/components/parameters/skip"
+          },
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/count"
+          },
+          {
+            "name": "$orderby",
+            "in": "query",
+            "description": "Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "MerchandiseCategory",
+                  "MerchandiseCategory desc",
+                  "Characteristic",
+                  "Characteristic desc",
+                  "CharcInternalID",
+                  "CharcInternalID desc",
+                  "SAP__Messages",
+                  "SAP__Messages desc"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "MerchandiseCategory",
+                  "Characteristic",
+                  "CharcInternalID",
+                  "SAP__Messages"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$expand",
+            "in": "query",
+            "description": "Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "*",
+                  "_MerchandiseCategoryTP"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entities",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Collection of MrchdsCatCharacteristic_Type",
+                  "type": "object",
+                  "properties": {
+                    "@odata.count": {
+                      "$ref": "#/components/schemas/count"
+                    },
+                    "value": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_merchandisecategory.v0001.MrchdsCatCharacteristic_Type"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/MrchdsCatCharacteristic/{MerchandiseCategory}/{Characteristic}": {
+      "parameters": [
+        {
+          "name": "MerchandiseCategory",
+          "in": "path",
+          "required": true,
+          "description": "Merchandise Category",
+          "schema": {
+            "type": "string",
+            "maxLength": 9
+          }
+        },
+        {
+          "name": "Characteristic",
+          "in": "path",
+          "required": true,
+          "description": "Characteristic Name",
+          "schema": {
+            "type": "string",
+            "maxLength": 30
+          }
+        }
+      ],
+      "get": {
+        "summary": "Get entity from MrchdsCatCharacteristic by key",
+        "tags": [
+          "Merchandise Category Characteristic"
+        ],
+        "parameters": [
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "MerchandiseCategory",
+                  "Characteristic",
+                  "CharcInternalID",
+                  "SAP__Messages"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$expand",
+            "in": "query",
+            "description": "Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "*",
+                  "_MerchandiseCategoryTP"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_merchandisecategory.v0001.MrchdsCatCharacteristic_Type"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Delete entity from MrchdsCatCharacteristic",
+        "tags": [
+          "Merchandise Category Characteristic"
+        ],
+        "responses": {
+          "204": {
+            "description": "Success"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/MrchdsCatCharacteristic/{MerchandiseCategory}/{Characteristic}/_MerchandiseCategoryTP": {
+      "parameters": [
+        {
+          "name": "MerchandiseCategory",
+          "in": "path",
+          "required": true,
+          "description": "Merchandise Category",
+          "schema": {
+            "type": "string",
+            "maxLength": 9
+          }
+        },
+        {
+          "name": "Characteristic",
+          "in": "path",
+          "required": true,
+          "description": "Characteristic Name",
+          "schema": {
+            "type": "string",
+            "maxLength": 30
+          }
+        }
+      ],
+      "get": {
+        "summary": "Get related _MerchandiseCategoryTP",
+        "tags": [
+          "Merchandise Category Characteristic",
+          "Merchandise Category"
+        ],
+        "parameters": [
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "MerchandiseCategory",
+                  "ContactPersonStdDepartment",
+                  "Division",
+                  "AuthorizationGroup",
+                  "MaterialGroupRefMaterial",
+                  "ValuationClass",
+                  "PurchasingValueKey",
+                  "LastChangeDateTime",
+                  "MrchdsCategoryHierarchyNode",
+                  "SAP__Messages"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$expand",
+            "in": "query",
+            "description": "Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "*",
+                  "_MerchandiseCategoryTextTP",
+                  "_MrchdsCatCharacteristicTP",
+                  "_MrchdsCatCharcValRstrcnTP"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_merchandisecategory.v0001.MerchandiseCategory_Type"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/MrchdsCatCharcValRstrcn": {
+      "get": {
+        "summary": "Get entities from MrchdsCatCharcValRstrcn",
+        "tags": [
+          "Merchandise Cat Charc Value Restriction"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/top"
+          },
+          {
+            "$ref": "#/components/parameters/skip"
+          },
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Filter items by property values, see [Filtering](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionfilter)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/count"
+          },
+          {
+            "name": "$orderby",
+            "in": "query",
+            "description": "Order items by property values, see [Sorting](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionorderby)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "MerchandiseCategory",
+                  "MerchandiseCategory desc",
+                  "Characteristic",
+                  "Characteristic desc",
+                  "ClfnCharcValuePositionNumber",
+                  "ClfnCharcValuePositionNumber desc",
+                  "ClfnObjectID",
+                  "ClfnObjectID desc",
+                  "CharcInternalID",
+                  "CharcInternalID desc",
+                  "CharcValue",
+                  "CharcValue desc",
+                  "CharcFromNumericValue",
+                  "CharcFromNumericValue desc",
+                  "CharcFromNumericValueUnit",
+                  "CharcFromNumericValueUnit desc",
+                  "CharcToNumericValue",
+                  "CharcToNumericValue desc",
+                  "CharcToNumericValueUnit",
+                  "CharcToNumericValueUnit desc",
+                  "CharcValueIntervalType",
+                  "CharcValueIntervalType desc",
+                  "IsDeleted",
+                  "IsDeleted desc",
+                  "CharcFromDecimalValue",
+                  "CharcFromDecimalValue desc",
+                  "CharcToDecimalValue",
+                  "CharcToDecimalValue desc",
+                  "CharcFromAmount",
+                  "CharcFromAmount desc",
+                  "CharcToAmount",
+                  "CharcToAmount desc",
+                  "Currency",
+                  "Currency desc",
+                  "CharcFromDate",
+                  "CharcFromDate desc",
+                  "CharcToDate",
+                  "CharcToDate desc",
+                  "CharcFromTime",
+                  "CharcFromTime desc",
+                  "CharcToTime",
+                  "CharcToTime desc",
+                  "SAP__Messages",
+                  "SAP__Messages desc"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "MerchandiseCategory",
+                  "Characteristic",
+                  "ClfnCharcValuePositionNumber",
+                  "ClfnObjectID",
+                  "CharcInternalID",
+                  "CharcValue",
+                  "CharcFromNumericValue",
+                  "CharcFromNumericValueUnit",
+                  "CharcToNumericValue",
+                  "CharcToNumericValueUnit",
+                  "CharcValueIntervalType",
+                  "IsDeleted",
+                  "CharcFromDecimalValue",
+                  "CharcToDecimalValue",
+                  "CharcFromAmount",
+                  "CharcToAmount",
+                  "Currency",
+                  "CharcFromDate",
+                  "CharcToDate",
+                  "CharcFromTime",
+                  "CharcToTime",
+                  "SAP__Messages"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$expand",
+            "in": "query",
+            "description": "Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "*",
+                  "_MerchandiseCategoryTP"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entities",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Collection of MrchdsCatCharcValRstrcn_Type",
+                  "type": "object",
+                  "properties": {
+                    "@odata.count": {
+                      "$ref": "#/components/schemas/count"
+                    },
+                    "value": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_merchandisecategory.v0001.MrchdsCatCharcValRstrcn_Type"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/MrchdsCatCharcValRstrcn/{MerchandiseCategory}/{Characteristic}/{ClfnCharcValuePositionNumber}": {
+      "parameters": [
+        {
+          "name": "MerchandiseCategory",
+          "in": "path",
+          "required": true,
+          "description": "Merchandise Category",
+          "schema": {
+            "type": "string",
+            "maxLength": 9
+          }
+        },
+        {
+          "name": "Characteristic",
+          "in": "path",
+          "required": true,
+          "description": "Characteristic Name",
+          "schema": {
+            "type": "string",
+            "maxLength": 30
+          }
+        },
+        {
+          "name": "ClfnCharcValuePositionNumber",
+          "in": "path",
+          "required": true,
+          "description": "Characteristic value counter",
+          "schema": {
+            "type": "string",
+            "maxLength": 3
+          }
+        }
+      ],
+      "get": {
+        "summary": "Get entity from MrchdsCatCharcValRstrcn by key",
+        "tags": [
+          "Merchandise Cat Charc Value Restriction"
+        ],
+        "parameters": [
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "MerchandiseCategory",
+                  "Characteristic",
+                  "ClfnCharcValuePositionNumber",
+                  "ClfnObjectID",
+                  "CharcInternalID",
+                  "CharcValue",
+                  "CharcFromNumericValue",
+                  "CharcFromNumericValueUnit",
+                  "CharcToNumericValue",
+                  "CharcToNumericValueUnit",
+                  "CharcValueIntervalType",
+                  "IsDeleted",
+                  "CharcFromDecimalValue",
+                  "CharcToDecimalValue",
+                  "CharcFromAmount",
+                  "CharcToAmount",
+                  "Currency",
+                  "CharcFromDate",
+                  "CharcToDate",
+                  "CharcFromTime",
+                  "CharcToTime",
+                  "SAP__Messages"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$expand",
+            "in": "query",
+            "description": "Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "*",
+                  "_MerchandiseCategoryTP"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_merchandisecategory.v0001.MrchdsCatCharcValRstrcn_Type"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Delete entity from MrchdsCatCharcValRstrcn",
+        "tags": [
+          "Merchandise Cat Charc Value Restriction"
+        ],
+        "responses": {
+          "204": {
+            "description": "Success"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/MrchdsCatCharcValRstrcn/{MerchandiseCategory}/{Characteristic}/{ClfnCharcValuePositionNumber}/_MerchandiseCategoryTP": {
+      "parameters": [
+        {
+          "name": "MerchandiseCategory",
+          "in": "path",
+          "required": true,
+          "description": "Merchandise Category",
+          "schema": {
+            "type": "string",
+            "maxLength": 9
+          }
+        },
+        {
+          "name": "Characteristic",
+          "in": "path",
+          "required": true,
+          "description": "Characteristic Name",
+          "schema": {
+            "type": "string",
+            "maxLength": 30
+          }
+        },
+        {
+          "name": "ClfnCharcValuePositionNumber",
+          "in": "path",
+          "required": true,
+          "description": "Characteristic value counter",
+          "schema": {
+            "type": "string",
+            "maxLength": 3
+          }
+        }
+      ],
+      "get": {
+        "summary": "Get related _MerchandiseCategoryTP",
+        "tags": [
+          "Merchandise Cat Charc Value Restriction",
+          "Merchandise Category"
+        ],
+        "parameters": [
+          {
+            "name": "$select",
+            "in": "query",
+            "description": "Select properties to be returned, see [Select](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionselect)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "MerchandiseCategory",
+                  "ContactPersonStdDepartment",
+                  "Division",
+                  "AuthorizationGroup",
+                  "MaterialGroupRefMaterial",
+                  "ValuationClass",
+                  "PurchasingValueKey",
+                  "LastChangeDateTime",
+                  "MrchdsCategoryHierarchyNode",
+                  "SAP__Messages"
+                ]
+              }
+            }
+          },
+          {
+            "name": "$expand",
+            "in": "query",
+            "description": "Expand related entities, see [Expand](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionexpand)",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "*",
+                  "_MerchandiseCategoryTextTP",
+                  "_MrchdsCatCharacteristicTP",
+                  "_MrchdsCatCharcValRstrcnTP"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retrieved entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_merchandisecategory.v0001.MerchandiseCategory_Type"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
+    "/$batch": {
+      "post": {
+        "summary": "Send a group of requests",
+        "description": "Group multiple requests into a single request payload, see [Batch Requests](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_BatchRequests).\n\n*Please note that \"Try it out\" is not supported for this request.*",
+        "tags": [
+          "Batch Requests"
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "Batch request",
+          "content": {
+            "multipart/mixed;boundary=request-separator": {
+              "schema": {
+                "type": "string"
+              },
+              "example": "--request-separator\nContent-Type: application/http\nContent-Transfer-Encoding: binary\n\nGET MerchandiseCategory HTTP/1.1\nAccept: application/json\n\n\n--request-separator--"
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Batch response",
+            "content": {
+              "multipart/mixed": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "--response-separator\nContent-Type: application/http\n\nHTTP/1.1 200 OK\nContent-Type: application/json\n\n{...}\n--response-separator--"
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "com.sap.gateway.srvd_a2x.api_merchandisecategory.v0001.MrchdsCatCharcValRstrcn_Type": {
+        "type": "object",
+        "properties": {
+          "MerchandiseCategory": {
+            "type": "string",
+            "maxLength": 9,
+            "title": "Merchandise Category"
+          },
+          "Characteristic": {
+            "type": "string",
+            "maxLength": 30,
+            "title": "Characteristic Name"
+          },
+          "ClfnCharcValuePositionNumber": {
+            "type": "string",
+            "maxLength": 3,
+            "title": "Counter",
+            "description": "Characteristic value counter"
+          },
+          "ClfnObjectID": {
+            "type": "string",
+            "maxLength": 90,
+            "title": "Object",
+            "description": "Key of Object to be Classified"
+          },
+          "CharcInternalID": {
+            "type": "string",
+            "maxLength": 10,
+            "title": "Characteristic Internal ID"
+          },
+          "CharcValue": {
+            "type": "string",
+            "maxLength": 70,
+            "title": "Characteristic Value"
+          },
+          "CharcFromNumericValue": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "double",
+            "example": 3.14,
+            "title": "Value from",
+            "description": "Internal floating point from"
+          },
+          "CharcFromNumericValueUnit": {
+            "type": "string",
+            "maxLength": 3,
+            "title": "Internal UoM",
+            "description": "Unit of Measurement"
+          },
+          "CharcToNumericValue": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "double",
+            "example": 3.14,
+            "title": "Value to",
+            "description": "Internal floating point value to"
+          },
+          "CharcToNumericValueUnit": {
+            "type": "string",
+            "maxLength": 3,
+            "title": "Internal UoM",
+            "description": "Unit of Measurement"
+          },
+          "CharcValueIntervalType": {
+            "type": "string",
+            "maxLength": 1,
+            "title": "Code",
+            "description": "Code for value dependency"
+          },
+          "IsDeleted": {
+            "type": "boolean",
+            "title": "Deletion Indicator"
+          },
+          "CharcFromDecimalValue": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "decimal",
+            "x-sap-precision": 31,
+            "x-sap-scale": 14,
+            "multipleOf": 1e-14,
+            "example": 0,
+            "title": "LowrBndry Nmrc",
+            "description": "Lower Boundary for Numeric Field"
+          },
+          "CharcToDecimalValue": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "decimal",
+            "x-sap-precision": 31,
+            "x-sap-scale": 14,
+            "multipleOf": 1e-14,
+            "example": 0,
+            "title": "UprBndry Nmrc",
+            "description": "Upper Boundary for Numeric Field"
+          },
+          "CharcFromAmount": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "decimal",
+            "x-sap-precision": 23,
+            "example": 0,
+            "title": "LowrBndry Crcy",
+            "description": "Lower Boundary for Currency Field"
+          },
+          "CharcToAmount": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "decimal",
+            "x-sap-precision": 23,
+            "example": 0,
+            "title": "UprBndry Crcy",
+            "description": "Upper Boundary for Currency Field"
+          },
+          "Currency": {
+            "type": "string",
+            "maxLength": 3,
+            "title": "Currency",
+            "description": "Currency Key"
+          },
+          "CharcFromDate": {
+            "type": "string",
+            "nullable": true,
+            "format": "date",
+            "example": "2017-04-13",
+            "title": "LowrBndry Date",
+            "description": "Lower Boundary for Date-Interval"
+          },
+          "CharcToDate": {
+            "type": "string",
+            "nullable": true,
+            "format": "date",
+            "example": "2017-04-13",
+            "title": "UprBndry Date",
+            "description": "Upper Boundary for Date-Interval"
+          },
+          "CharcFromTime": {
+            "type": "string",
+            "format": "time",
+            "example": "15:51:04",
+            "title": "LowrBndry Time",
+            "description": "Lower Boundary for Time-Interval"
+          },
+          "CharcToTime": {
+            "type": "string",
+            "format": "time",
+            "example": "15:51:04",
+            "title": "UprBndry Time",
+            "description": "Upper Boundary for Time-Interval"
+          },
+          "SAP__Messages": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_merchandisecategory.v0001.SAP__Message"
+            }
+          },
+          "_MerchandiseCategoryTP": {
+            "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_merchandisecategory.v0001.MerchandiseCategory_Type"
+          }
+        },
+        "title": "Merchandise Cat Charc Value Restriction"
+      },
+      "com.sap.gateway.srvd_a2x.api_merchandisecategory.v0001.MrchdsCatCharcValRstrcn_Type-create": {
+        "type": "object",
+        "properties": {
+          "Characteristic": {
+            "type": "string",
+            "maxLength": 30,
+            "title": "Characteristic Name"
+          },
+          "ClfnCharcValuePositionNumber": {
+            "type": "string",
+            "maxLength": 3,
+            "title": "Counter",
+            "description": "Characteristic value counter"
+          },
+          "ClfnObjectID": {
+            "type": "string",
+            "maxLength": 90,
+            "title": "Object",
+            "description": "Key of Object to be Classified"
+          },
+          "CharcInternalID": {
+            "type": "string",
+            "maxLength": 10,
+            "title": "Characteristic Internal ID"
+          },
+          "CharcValue": {
+            "type": "string",
+            "maxLength": 70,
+            "title": "Characteristic Value"
+          },
+          "CharcFromNumericValue": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "double",
+            "example": 3.14,
+            "title": "Value from",
+            "description": "Internal floating point from"
+          },
+          "CharcFromNumericValueUnit": {
+            "type": "string",
+            "maxLength": 3,
+            "title": "Internal UoM",
+            "description": "Unit of Measurement"
+          },
+          "CharcToNumericValue": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "double",
+            "example": 3.14,
+            "title": "Value to",
+            "description": "Internal floating point value to"
+          },
+          "CharcToNumericValueUnit": {
+            "type": "string",
+            "maxLength": 3,
+            "title": "Internal UoM",
+            "description": "Unit of Measurement"
+          },
+          "CharcValueIntervalType": {
+            "type": "string",
+            "maxLength": 1,
+            "title": "Code",
+            "description": "Code for value dependency"
+          },
+          "IsDeleted": {
+            "type": "boolean",
+            "title": "Deletion Indicator"
+          },
+          "CharcFromDecimalValue": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "decimal",
+            "x-sap-precision": 31,
+            "x-sap-scale": 14,
+            "multipleOf": 1e-14,
+            "example": 0,
+            "title": "LowrBndry Nmrc",
+            "description": "Lower Boundary for Numeric Field"
+          },
+          "CharcToDecimalValue": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "decimal",
+            "x-sap-precision": 31,
+            "x-sap-scale": 14,
+            "multipleOf": 1e-14,
+            "example": 0,
+            "title": "UprBndry Nmrc",
+            "description": "Upper Boundary for Numeric Field"
+          },
+          "CharcFromAmount": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "decimal",
+            "x-sap-precision": 23,
+            "example": 0,
+            "title": "LowrBndry Crcy",
+            "description": "Lower Boundary for Currency Field"
+          },
+          "CharcToAmount": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "decimal",
+            "x-sap-precision": 23,
+            "example": 0,
+            "title": "UprBndry Crcy",
+            "description": "Upper Boundary for Currency Field"
+          },
+          "Currency": {
+            "type": "string",
+            "maxLength": 3,
+            "title": "Currency",
+            "description": "Currency Key"
+          },
+          "CharcFromDate": {
+            "type": "string",
+            "nullable": true,
+            "format": "date",
+            "example": "2017-04-13",
+            "title": "LowrBndry Date",
+            "description": "Lower Boundary for Date-Interval"
+          },
+          "CharcToDate": {
+            "type": "string",
+            "nullable": true,
+            "format": "date",
+            "example": "2017-04-13",
+            "title": "UprBndry Date",
+            "description": "Upper Boundary for Date-Interval"
+          },
+          "CharcFromTime": {
+            "type": "string",
+            "format": "time",
+            "example": "15:51:04",
+            "title": "LowrBndry Time",
+            "description": "Lower Boundary for Time-Interval"
+          },
+          "CharcToTime": {
+            "type": "string",
+            "format": "time",
+            "example": "15:51:04",
+            "title": "UprBndry Time",
+            "description": "Upper Boundary for Time-Interval"
+          },
+          "SAP__Messages": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_merchandisecategory.v0001.SAP__Message-create"
+            }
+          },
+          "_MerchandiseCategoryTP": {
+            "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_merchandisecategory.v0001.MerchandiseCategory_Type-create"
+          }
+        },
+        "required": [
+          "Characteristic",
+          "ClfnCharcValuePositionNumber"
+        ],
+        "title": "Merchandise Cat Charc Value Restriction (for create)"
+      },
+      "com.sap.gateway.srvd_a2x.api_merchandisecategory.v0001.MrchdsCatCharcValRstrcn_Type-update": {
+        "type": "object",
+        "properties": {
+          "ClfnObjectID": {
+            "type": "string",
+            "maxLength": 90,
+            "title": "Object",
+            "description": "Key of Object to be Classified"
+          },
+          "CharcInternalID": {
+            "type": "string",
+            "maxLength": 10,
+            "title": "Characteristic Internal ID"
+          },
+          "CharcValue": {
+            "type": "string",
+            "maxLength": 70,
+            "title": "Characteristic Value"
+          },
+          "CharcFromNumericValue": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "double",
+            "example": 3.14,
+            "title": "Value from",
+            "description": "Internal floating point from"
+          },
+          "CharcFromNumericValueUnit": {
+            "type": "string",
+            "maxLength": 3,
+            "title": "Internal UoM",
+            "description": "Unit of Measurement"
+          },
+          "CharcToNumericValue": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "double",
+            "example": 3.14,
+            "title": "Value to",
+            "description": "Internal floating point value to"
+          },
+          "CharcToNumericValueUnit": {
+            "type": "string",
+            "maxLength": 3,
+            "title": "Internal UoM",
+            "description": "Unit of Measurement"
+          },
+          "CharcValueIntervalType": {
+            "type": "string",
+            "maxLength": 1,
+            "title": "Code",
+            "description": "Code for value dependency"
+          },
+          "IsDeleted": {
+            "type": "boolean",
+            "title": "Deletion Indicator"
+          },
+          "CharcFromDecimalValue": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "decimal",
+            "x-sap-precision": 31,
+            "x-sap-scale": 14,
+            "multipleOf": 1e-14,
+            "example": 0,
+            "title": "LowrBndry Nmrc",
+            "description": "Lower Boundary for Numeric Field"
+          },
+          "CharcToDecimalValue": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "decimal",
+            "x-sap-precision": 31,
+            "x-sap-scale": 14,
+            "multipleOf": 1e-14,
+            "example": 0,
+            "title": "UprBndry Nmrc",
+            "description": "Upper Boundary for Numeric Field"
+          },
+          "CharcFromAmount": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "decimal",
+            "x-sap-precision": 23,
+            "example": 0,
+            "title": "LowrBndry Crcy",
+            "description": "Lower Boundary for Currency Field"
+          },
+          "CharcToAmount": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "format": "decimal",
+            "x-sap-precision": 23,
+            "example": 0,
+            "title": "UprBndry Crcy",
+            "description": "Upper Boundary for Currency Field"
+          },
+          "Currency": {
+            "type": "string",
+            "maxLength": 3,
+            "title": "Currency",
+            "description": "Currency Key"
+          },
+          "CharcFromDate": {
+            "type": "string",
+            "nullable": true,
+            "format": "date",
+            "example": "2017-04-13",
+            "title": "LowrBndry Date",
+            "description": "Lower Boundary for Date-Interval"
+          },
+          "CharcToDate": {
+            "type": "string",
+            "nullable": true,
+            "format": "date",
+            "example": "2017-04-13",
+            "title": "UprBndry Date",
+            "description": "Upper Boundary for Date-Interval"
+          },
+          "CharcFromTime": {
+            "type": "string",
+            "format": "time",
+            "example": "15:51:04",
+            "title": "LowrBndry Time",
+            "description": "Lower Boundary for Time-Interval"
+          },
+          "CharcToTime": {
+            "type": "string",
+            "format": "time",
+            "example": "15:51:04",
+            "title": "UprBndry Time",
+            "description": "Upper Boundary for Time-Interval"
+          },
+          "SAP__Messages": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_merchandisecategory.v0001.SAP__Message-update"
+            }
+          }
+        },
+        "title": "Merchandise Cat Charc Value Restriction (for update)"
+      },
+      "com.sap.gateway.srvd_a2x.api_merchandisecategory.v0001.MerchandiseCategoryText_Type": {
+        "type": "object",
+        "properties": {
+          "MerchandiseCategory": {
+            "type": "string",
+            "maxLength": 9,
+            "title": "Material Group"
+          },
+          "Language": {
+            "type": "string",
+            "maxLength": 2,
+            "title": "Language Key"
+          },
+          "MerchandiseCategoryName": {
+            "type": "string",
+            "maxLength": 20,
+            "title": "Material Group Desc.",
+            "description": "Material Group Description"
+          },
+          "MerchandiseCategoryText": {
+            "type": "string",
+            "maxLength": 60,
+            "title": "Mat.Grp Desc. 2",
+            "description": "Description of the Material Group"
+          },
+          "SAP__Messages": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_merchandisecategory.v0001.SAP__Message"
+            }
+          },
+          "_MerchandiseCategoryTP": {
+            "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_merchandisecategory.v0001.MerchandiseCategory_Type"
+          }
+        },
+        "title": "Merchandise Category text"
+      },
+      "com.sap.gateway.srvd_a2x.api_merchandisecategory.v0001.MerchandiseCategoryText_Type-create": {
+        "type": "object",
+        "properties": {
+          "Language": {
+            "type": "string",
+            "maxLength": 2,
+            "title": "Language Key"
+          },
+          "MerchandiseCategoryName": {
+            "type": "string",
+            "maxLength": 20,
+            "title": "Material Group Desc.",
+            "description": "Material Group Description"
+          },
+          "MerchandiseCategoryText": {
+            "type": "string",
+            "maxLength": 60,
+            "title": "Mat.Grp Desc. 2",
+            "description": "Description of the Material Group"
+          },
+          "SAP__Messages": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_merchandisecategory.v0001.SAP__Message-create"
+            }
+          },
+          "_MerchandiseCategoryTP": {
+            "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_merchandisecategory.v0001.MerchandiseCategory_Type-create"
+          }
+        },
+        "required": [
+          "Language"
+        ],
+        "title": "Merchandise Category text (for create)"
+      },
+      "com.sap.gateway.srvd_a2x.api_merchandisecategory.v0001.MerchandiseCategoryText_Type-update": {
+        "type": "object",
+        "properties": {
+          "MerchandiseCategoryName": {
+            "type": "string",
+            "maxLength": 20,
+            "title": "Material Group Desc.",
+            "description": "Material Group Description"
+          },
+          "MerchandiseCategoryText": {
+            "type": "string",
+            "maxLength": 60,
+            "title": "Mat.Grp Desc. 2",
+            "description": "Description of the Material Group"
+          },
+          "SAP__Messages": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_merchandisecategory.v0001.SAP__Message-update"
+            }
+          }
+        },
+        "title": "Merchandise Category text (for update)"
+      },
+      "com.sap.gateway.srvd_a2x.api_merchandisecategory.v0001.MrchdsCatCharacteristic_Type": {
+        "type": "object",
+        "properties": {
+          "MerchandiseCategory": {
+            "type": "string",
+            "maxLength": 9,
+            "title": "Merchandise Category"
+          },
+          "Characteristic": {
+            "type": "string",
+            "maxLength": 30,
+            "title": "Characteristic Name"
+          },
+          "CharcInternalID": {
+            "type": "string",
+            "maxLength": 10,
+            "title": "Characteristic Internal ID"
+          },
+          "SAP__Messages": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_merchandisecategory.v0001.SAP__Message"
+            }
+          },
+          "_MerchandiseCategoryTP": {
+            "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_merchandisecategory.v0001.MerchandiseCategory_Type"
+          }
+        },
+        "title": "Merchandise Category Characteristic"
+      },
+      "com.sap.gateway.srvd_a2x.api_merchandisecategory.v0001.MrchdsCatCharacteristic_Type-create": {
+        "type": "object",
+        "properties": {
+          "Characteristic": {
+            "type": "string",
+            "maxLength": 30,
+            "title": "Characteristic Name"
+          },
+          "CharcInternalID": {
+            "type": "string",
+            "maxLength": 10,
+            "title": "Characteristic Internal ID"
+          },
+          "SAP__Messages": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_merchandisecategory.v0001.SAP__Message-create"
+            }
+          },
+          "_MerchandiseCategoryTP": {
+            "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_merchandisecategory.v0001.MerchandiseCategory_Type-create"
+          }
+        },
+        "required": [
+          "Characteristic"
+        ],
+        "title": "Merchandise Category Characteristic (for create)"
+      },
+      "com.sap.gateway.srvd_a2x.api_merchandisecategory.v0001.MrchdsCatCharacteristic_Type-update": {
+        "type": "object",
+        "properties": {
+          "CharcInternalID": {
+            "type": "string",
+            "maxLength": 10,
+            "title": "Characteristic Internal ID"
+          },
+          "SAP__Messages": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_merchandisecategory.v0001.SAP__Message-update"
+            }
+          }
+        },
+        "title": "Merchandise Category Characteristic (for update)"
+      },
+      "com.sap.gateway.srvd_a2x.api_merchandisecategory.v0001.MerchandiseCategory_Type": {
+        "type": "object",
+        "properties": {
+          "MerchandiseCategory": {
+            "type": "string",
+            "maxLength": 9,
+            "title": "Merchandise Category"
+          },
+          "ContactPersonStdDepartment": {
+            "type": "string",
+            "maxLength": 4,
+            "title": "Department",
+            "description": "Department number"
+          },
+          "Division": {
+            "type": "string",
+            "maxLength": 2,
+            "title": "Division"
+          },
+          "AuthorizationGroup": {
+            "type": "string",
+            "maxLength": 4,
+            "title": "Authorization Group"
+          },
+          "MaterialGroupRefMaterial": {
+            "type": "string",
+            "maxLength": 40,
+            "title": "MG Ref. Material",
+            "description": "Material group reference material"
+          },
+          "ValuationClass": {
+            "type": "string",
+            "maxLength": 4,
+            "title": "Valuation Class"
+          },
+          "PurchasingValueKey": {
+            "type": "string",
+            "maxLength": 4,
+            "title": "Purchasing value key",
+            "description": "Purchasing Value Key"
+          },
+          "LastChangeDateTime": {
+            "type": "string",
+            "nullable": true,
+            "format": "date-time",
+            "example": "2017-04-13T15:51:04Z",
+            "title": "Last changed at (only for merch. cat.)",
+            "description": "Last changed at (only for merchandise category)"
+          },
+          "MrchdsCategoryHierarchyNode": {
+            "type": "string",
+            "maxLength": 18,
+            "title": "MC Hierarchy Node",
+            "description": "Merchandise Category Hierarchy Node"
+          },
+          "SAP__Messages": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_merchandisecategory.v0001.SAP__Message"
+            }
+          },
+          "_MerchandiseCategoryTextTP": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_merchandisecategory.v0001.MerchandiseCategoryText_Type"
+            }
+          },
+          "_MrchdsCatCharacteristicTP": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_merchandisecategory.v0001.MrchdsCatCharacteristic_Type"
+            }
+          },
+          "_MrchdsCatCharcValRstrcnTP": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_merchandisecategory.v0001.MrchdsCatCharcValRstrcn_Type"
+            }
+          }
+        },
+        "title": "Merchandise Category"
+      },
+      "com.sap.gateway.srvd_a2x.api_merchandisecategory.v0001.MerchandiseCategory_Type-create": {
+        "type": "object",
+        "properties": {
+          "MerchandiseCategory": {
+            "type": "string",
+            "maxLength": 9,
+            "title": "Merchandise Category"
+          },
+          "ContactPersonStdDepartment": {
+            "type": "string",
+            "maxLength": 4,
+            "title": "Department",
+            "description": "Department number"
+          },
+          "Division": {
+            "type": "string",
+            "maxLength": 2,
+            "title": "Division"
+          },
+          "AuthorizationGroup": {
+            "type": "string",
+            "maxLength": 4,
+            "title": "Authorization Group"
+          },
+          "MaterialGroupRefMaterial": {
+            "type": "string",
+            "maxLength": 40,
+            "title": "MG Ref. Material",
+            "description": "Material group reference material"
+          },
+          "ValuationClass": {
+            "type": "string",
+            "maxLength": 4,
+            "title": "Valuation Class"
+          },
+          "PurchasingValueKey": {
+            "type": "string",
+            "maxLength": 4,
+            "title": "Purchasing value key",
+            "description": "Purchasing Value Key"
+          },
+          "LastChangeDateTime": {
+            "type": "string",
+            "nullable": true,
+            "format": "date-time",
+            "example": "2017-04-13T15:51:04Z",
+            "title": "Last changed at (only for merch. cat.)",
+            "description": "Last changed at (only for merchandise category)"
+          },
+          "MrchdsCategoryHierarchyNode": {
+            "type": "string",
+            "maxLength": 18,
+            "title": "MC Hierarchy Node",
+            "description": "Merchandise Category Hierarchy Node"
+          },
+          "SAP__Messages": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_merchandisecategory.v0001.SAP__Message-create"
+            }
+          },
+          "_MerchandiseCategoryTextTP": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_merchandisecategory.v0001.MerchandiseCategoryText_Type-create"
+            }
+          },
+          "_MrchdsCatCharacteristicTP": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_merchandisecategory.v0001.MrchdsCatCharacteristic_Type-create"
+            }
+          },
+          "_MrchdsCatCharcValRstrcnTP": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_merchandisecategory.v0001.MrchdsCatCharcValRstrcn_Type-create"
+            }
+          }
+        },
+        "required": [
+          "MerchandiseCategory"
+        ],
+        "title": "Merchandise Category (for create)"
+      },
+      "com.sap.gateway.srvd_a2x.api_merchandisecategory.v0001.MerchandiseCategory_Type-update": {
+        "type": "object",
+        "properties": {
+          "ContactPersonStdDepartment": {
+            "type": "string",
+            "maxLength": 4,
+            "title": "Department",
+            "description": "Department number"
+          },
+          "Division": {
+            "type": "string",
+            "maxLength": 2,
+            "title": "Division"
+          },
+          "AuthorizationGroup": {
+            "type": "string",
+            "maxLength": 4,
+            "title": "Authorization Group"
+          },
+          "MaterialGroupRefMaterial": {
+            "type": "string",
+            "maxLength": 40,
+            "title": "MG Ref. Material",
+            "description": "Material group reference material"
+          },
+          "ValuationClass": {
+            "type": "string",
+            "maxLength": 4,
+            "title": "Valuation Class"
+          },
+          "PurchasingValueKey": {
+            "type": "string",
+            "maxLength": 4,
+            "title": "Purchasing value key",
+            "description": "Purchasing Value Key"
+          },
+          "LastChangeDateTime": {
+            "type": "string",
+            "nullable": true,
+            "format": "date-time",
+            "example": "2017-04-13T15:51:04Z",
+            "title": "Last changed at (only for merch. cat.)",
+            "description": "Last changed at (only for merchandise category)"
+          },
+          "MrchdsCategoryHierarchyNode": {
+            "type": "string",
+            "maxLength": 18,
+            "title": "MC Hierarchy Node",
+            "description": "Merchandise Category Hierarchy Node"
+          },
+          "SAP__Messages": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/com.sap.gateway.srvd_a2x.api_merchandisecategory.v0001.SAP__Message-update"
+            }
+          }
+        },
+        "title": "Merchandise Category (for update)"
+      },
+      "com.sap.gateway.srvd_a2x.api_merchandisecategory.v0001.SAP__Message": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "target": {
+            "type": "string",
+            "nullable": true
+          },
+          "additionalTargets": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "transition": {
+            "type": "boolean"
+          },
+          "numericSeverity": {
+            "type": "integer",
+            "format": "uint8"
+          },
+          "longtextUrl": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "title": "SAP__Message"
+      },
+      "com.sap.gateway.srvd_a2x.api_merchandisecategory.v0001.SAP__Message-create": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "target": {
+            "type": "string",
+            "nullable": true
+          },
+          "additionalTargets": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "transition": {
+            "type": "boolean"
+          },
+          "numericSeverity": {
+            "type": "integer",
+            "format": "uint8"
+          },
+          "longtextUrl": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "title": "SAP__Message (for create)"
+      },
+      "com.sap.gateway.srvd_a2x.api_merchandisecategory.v0001.SAP__Message-update": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "target": {
+            "type": "string",
+            "nullable": true
+          },
+          "additionalTargets": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "transition": {
+            "type": "boolean"
+          },
+          "numericSeverity": {
+            "type": "integer",
+            "format": "uint8"
+          },
+          "longtextUrl": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "title": "SAP__Message (for update)"
+      },
+      "count": {
+        "anyOf": [
+          {
+            "type": "number"
+          },
+          {
+            "type": "string"
+          }
+        ],
+        "description": "The number of entities in the collection. Available when using the [$count](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptioncount) query option."
+      },
+      "error": {
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "properties": {
+          "error": {
+            "type": "object",
+            "required": [
+              "code",
+              "message"
+            ],
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "target": {
+                "type": "string"
+              },
+              "details": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "code",
+                    "message"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "target": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "innererror": {
+                "type": "object",
+                "description": "The structure of this object is service-specific"
+              }
+            }
+          }
+        }
+      }
+    },
+    "parameters": {
+      "top": {
+        "name": "$top",
+        "in": "query",
+        "description": "Show only the first n items, see [Paging - Top](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptiontop)",
+        "schema": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "example": 50
+      },
+      "skip": {
+        "name": "$skip",
+        "in": "query",
+        "description": "Skip the first n items, see [Paging - Skip](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionskip)",
+        "schema": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "count": {
+        "name": "$count",
+        "in": "query",
+        "description": "Include count of items, see [Count](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptioncount)",
+        "schema": {
+          "type": "boolean"
+        }
+      },
+      "search": {
+        "name": "$search",
+        "in": "query",
+        "description": "Search items by search phrases, see [Searching](http://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_SystemQueryOptionsearch)",
+        "schema": {
+          "type": "string"
+        }
+      }
+    },
+    "responses": {
+      "error": {
+        "description": "Error",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/error"
+            }
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "OAuth2Auth": {
+        "type": "oauth2",
+        "flows": {
+          "authorizationCode": {
+            "scopes": {},
+            "refreshUrl": "https://{host}:{port}",
+            "authorizationUrl": "https://{host}:{port}",
+            "tokenUrl": "https://{host}:{port}"
+          }
+        }
+      },
+      "BasicAuth": {
+        "type": "http",
+        "scheme": "basic"
+      }
+    }
+  },
+  "security": [
+    {
+      "OAuth2Auth": []
+    },
+    {
+      "BasicAuth": []
+    }
+  ]
+}
